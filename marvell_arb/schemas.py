@@ -61,12 +61,29 @@ SCHEMAS: dict[str, dict] = {
         "columns": [
             ("series_id", "str"), ("kind", "str"), ("provider_symbol", "str"),
             ("status", "str"), ("n_rows", "int"), ("first_date", "date"), ("last_date", "date"),
-            ("retrieved_at", "datetime"), ("detail", "str"),
+            ("retrieved_at", "datetime"), ("detail", "str"), ("provider", "str"),
         ],
         "required": ["series_id", "kind", "provider_symbol", "status", "n_rows", "retrieved_at"],
         "unique": ["series_id"],
         "enums": {"kind": ["target", "acquirer", "benchmark"],
-                  "status": ["ok", "no_data", "error", "skipped_no_ticker", "suspect_ticker_reuse"]},
+                  "status": ["ok", "no_data", "error", "skipped_no_ticker", "suspect_ticker_reuse",
+                             "provider_blocked"],
+                  "provider": ["yahoo", "stooq"]},
+    },
+    "deal_spread_daily": {
+        "columns": [
+            ("deal_id", "str"), ("date", "date"), ("consideration_type", "str"),
+            ("target_close", "float"), ("acquirer_close", "float"),
+            ("cash_per_share", "float"), ("exchange_ratio", "float"),
+            ("implied_consideration", "float"), ("gross_spread", "float"), ("spread_pct", "float"),
+            ("expected_close_date", "date"), ("expected_close_basis", "str"),
+            ("days_to_expected_close", "int"), ("annualized_spread", "float"),
+            ("hedge_ratio", "float"), ("trading_days_since_announcement", "int"),
+            ("target_provider", "str"), ("acquirer_provider", "str"), ("deal_status_asof", "str"),
+        ],
+        "required": ["deal_id", "date", "consideration_type", "target_close", "implied_consideration",
+                     "gross_spread", "spread_pct", "hedge_ratio", "deal_status_asof"],
+        "unique": ["deal_id", "date"],
     },
     "macro_series_master": {
         "columns": [

@@ -19,3 +19,6 @@ data/prices/*.csv
 !data/prices/_SOX.csv
 !data/prices/_VIX.csv
 !data/prices/MNA.csv
+!data/prices/coverage_audit.csv
+!data/prices/coverage_summary.csv
+!data/prices/price_failure_ledger.csv
