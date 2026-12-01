@@ -1,0 +1,374 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Merger-arbitrage ML research report</title><style>
+:root{--bg:#fff;--fg:#111827;--mut:#4b5563;--card:#f3f4f6;--bd:#d1d5db;--acc:#0072B2;--warn-bg:#fff7e6;--warn-bd:#E69F00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#e5e7eb;--mut:#9ca3af;--card:#1a1d24;--bd:#374151;--acc:#56B4E9;--warn-bg:#2a2210;--warn-bd:#E69F00}img{background:#fff;border-radius:6px}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+h1{font-size:2rem;line-height:1.2}h2{margin-top:2.6rem;border-bottom:2px solid var(--bd);padding-bottom:.3rem}h3{margin-top:1.8rem;color:var(--acc)}
+a{color:var(--acc)}img{max-width:100%;height:auto;margin:1rem 0;border:1px solid var(--bd)}
+code{background:var(--card);padding:.1em .35em;border-radius:4px;font-size:.88em}pre{background:var(--card);padding:1rem;overflow:auto;border-radius:6px}pre code{padding:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--bd);padding:.4rem .6rem;text-align:left}th{background:var(--card)}
+blockquote.banner{margin:1.2rem 0;padding:.8rem 1.2rem;background:var(--warn-bg);border-left:6px solid var(--warn-bd);border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:0}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><main id="main"><h1>Merger-arbitrage ML research: visual report</h1>
+<blockquote class="banner" role="note">
+<p><strong>Honesty banner.</strong> This is a small-N research <em>framework</em>, not a validated trading system.
+(1) N = 36 labeled deals (20 completed, 16 terminated/withdrawn) plus 1 active deal.
+(2) The outcome model shows <strong>no demonstrated out-of-sample skill</strong> on the credible purged walk-forward test (AUC 0.64, Brier 0.256 vs base-rate 0.263, i.e. no meaningful gain; log-loss is worse than base rate); the attractive leave-one-out AUC (0.86) trains on future deals and is optimistic.
+(3) The backtest is <strong>inconclusive</strong> (6 engine trades; all confidence intervals overlap).
+(4) Delisted-target prices come from a free-tier feed that covers only part of each deal window (median 70% of the window), and that truncation is outcome-conditioned.
+The value of this project is a correct, reproducible, leakage-safe <strong>framework</strong> that scales as more data is added, not a set of tradable predictions.</p>
+</blockquote>
+<h2>Executive summary</h2>
+<ul>
+<li><strong>Data</strong>: 37 deals in the registry, of which 17 have usable target+acquirer prices for the spread panel (46%).</li>
+<li><strong>Outcome model</strong>: base rate of completion is 55.6%. Walk-forward logistic AUC 0.64 on 27 deals, Brier 0.256 vs base-rate 0.263 (no meaningful gain) and log-loss worse (0.731 vs 0.720). No skill demonstrated.</li>
+<li><strong>Time to resolution</strong>: covariates are inert; leave-one-out MAE 185 days vs 169 for the unconditional Kaplan-Meier median. Observed durations range 73-788 days (median 428).</li>
+<li><strong>Opportunity engine</strong>: of 2,823 historical deal-dates, 651 are TRADE and 2,172 NO-TRADE (the live deal row is included in the NO-TRADE count). It refuses most opportunities by design.</li>
+<li><strong>Backtest</strong>: engine mean net return 11.1% per trade (n=6) vs -0.7%, -0.8%, -3.9% for the baselines; 90% CI [-6.4%, 28.3%] contains zero. <strong>Inconclusive.</strong></li>
+<li><strong>Marvell-Lumentum</strong>: gross spread 18.4%, market-implied P 52.4%, model P 57.8%, expected net return -2.2%: <strong>NO-TRADE</strong>.</li>
+</ul>
+<h2>The eight research questions</h2>
+<h3>1. Which acquisitions are most likely to close?</h3>
+<p>The outcome model's walk-forward probabilities (the only time-honest ones; 27 of 36 deals are scorable) rank the following deals highest. Because the model has no demonstrated skill, this ranking should be read as descriptive output of the framework, not a forecast. Realized outcomes are shown for transparency.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>deal</th>
+<th>walk-forward P(complete)</th>
+<th>realized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNPS_ANSS_2024</td>
+<td>94%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>CSCO_SPLK_2023</td>
+<td>92%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>XOM_PXD_2023</td>
+<td>90%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>COF_DFS_2024</td>
+<td>90%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>V_PLAID_2020</td>
+<td>88%</td>
+<td>terminated</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the active deal (Marvell-Lumentum) the live logistic forecast is 57.8% (LightGBM 56.3%), essentially the 55.6% base rate; a plausible band is roughly 30-80%.
+Directional structure effects in the logistic fit (standardized coefficients, in-sample, non-causal): <code>target_public</code> (+0.64), <code>acquirer_is_tech</code> (+0.56), <code>acq_rsi14</code> (-0.46), <code>target_foreign</code> (-0.45), <code>acq_log_adv_usd_60d</code> (+0.38).</p>
+<h3>2. Which acquisitions are most likely to fail?</h3>
+<p>Lowest walk-forward probabilities of completion:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>deal</th>
+<th>walk-forward P(complete)</th>
+<th>realized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AON_WLTW_2020</td>
+<td>0%</td>
+<td>terminated</td>
+</tr>
+<tr>
+<td>LITE_OCLR_2018</td>
+<td>6%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>NVDA_ARM_2020</td>
+<td>16%</td>
+<td>terminated</td>
+</tr>
+<tr>
+<td>MRVL_IPHI_2020</td>
+<td>17%</td>
+<td>completed</td>
+</tr>
+<tr>
+<td>AVGO_CA_2018</td>
+<td>22%</td>
+<td>completed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Same caveat: no demonstrated skill (walk-forward AUC 0.64); 16 of 36 labeled deals did not complete. The strongest known drivers of failure (antitrust overlap, second requests, financing, MAC clauses) are not features in the data.</p>
+<h3>3. When will they resolve?</h3>
+<p><img alt="03_time_to_event.png" src="assets/03_time_to_event.png" /></p>
+<p>The Weibull accelerated-failure-time model (censoring aware) has no skill over the unconditional distribution: LOO MAE 185 d vs 169 d for the Kaplan-Meier median, concordance 0.41; its 10-90% band covers 81% of outcomes (nominal 80%). Its value is the distributional band. For Marvell-Lumentum: median remaining 397 days (10-90%: 124-802), versus a contractual outside date of 2027-11-01 (extendable to 2028-08-01).</p>
+<h3>4. Which active deals are mispriced relative to risk?</h3>
+<p>There is one active deal. The market-implied completion probability (52.4%) sits 5.4 points below the model's 57.8%; that edge barely clears the engine's 5-point gate and the model has no demonstrated skill, so this is <strong>not</strong> evidence of mispricing. Market-implied P is also risk-neutral and biased low relative to physical probability. On historical deal-dates the engine flags TRADE on 651 dates (by deal: KR_ACI_2022 436, NIPPON_X_2023 82, MUSK_TWTR_2022 81, MSFT_ATVI_2022 32, TPR_CPRI_2023 16, INTC_TSEM_2022 4); descriptive only.</p>
+<p><img alt="04_opportunity_engine.png" src="assets/04_opportunity_engine.png" /></p>
+<h3>5. Which offer attractive expected net returns?</h3>
+<p>Only deal-dates passing every gate (expected net return &gt;= 1%, annualised &gt;= 8%, downside/payoff &lt;= 12, break loss &lt;= 40%, model edge &gt;= 5 points, no data flag) are TRADE. Best row per deal by attractiveness score:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>deal</th>
+<th>date</th>
+<th>verdict</th>
+<th>gross spread</th>
+<th>market-implied P</th>
+<th>expected net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIPPON_X_2023</td>
+<td>2025-03-10</td>
+<td>TRADE</td>
+<td>56.5%</td>
+<td>17%</td>
+<td>10.6%</td>
+</tr>
+<tr>
+<td>MUSK_TWTR_2022</td>
+<td>2022-07-11</td>
+<td>TRADE</td>
+<td>66.0%</td>
+<td>13%</td>
+<td>8.4%</td>
+</tr>
+<tr>
+<td>MSFT_ATVI_2022</td>
+<td>2023-05-25</td>
+<td>TRADE</td>
+<td>23.2%</td>
+<td>31%</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>KR_ACI_2022</td>
+<td>2024-10-29</td>
+<td>TRADE</td>
+<td>89.3%</td>
+<td>12%</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>TPR_CPRI_2023</td>
+<td>2024-11-12</td>
+<td>TRADE</td>
+<td>194.0%</td>
+<td>6%</td>
+<td>10.1%</td>
+</tr>
+<tr>
+<td>INTC_TSEM_2022</td>
+<td>2023-08-15</td>
+<td>TRADE</td>
+<td>56.9%</td>
+<td>18%</td>
+<td>3.3%</td>
+</tr>
+<tr>
+<td>COF_DFS_2024</td>
+<td>2025-03-27</td>
+<td>NO-TRADE</td>
+<td>11.7%</td>
+<td>60%</td>
+<td>0.9%</td>
+</tr>
+<tr>
+<td>CVX_HES_2023</td>
+<td>2025-04-08</td>
+<td>NO-TRADE</td>
+<td>10.1%</td>
+<td>65%</td>
+<td>0.5%</td>
+</tr>
+<tr>
+<td>AMGN_HZNP_2022</td>
+<td>2023-05-16</td>
+<td>NO-TRADE</td>
+<td>20.9%</td>
+<td>42%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>QCOM_NXPI_2016</td>
+<td>2017-01-23</td>
+<td>NO-TRADE</td>
+<td>14.6%</td>
+<td>45%</td>
+<td>-0.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these historical rows is investable evidence: break prices, costs and thresholds are assumptions, and the later-terminated deals (KR_ACI, TPR_CPRI, INTC_TSEM) were losing TRADE entries. Marvell-Lumentum does <strong>not</strong> appear: expected net return -2.2%.</p>
+<h3>6. Which should be rejected, and why?</h3>
+<p>Marvell-Lumentum is rejected (expected net return below the 1% minimum and annualised below 8%). Across all deal-dates the most frequent NO-TRADE reasons are: annualised return below minimum (1,769), expected return below minimum (1,557), model not above market-implied (1,100), downside/payoff ratio too high (848), no point-in-time model probability (591), missing price/terms/horizon (403). Every triggered code is listed per row in <code>data/processed/opportunity_daily.csv</code>.</p>
+<h3>7. Does the ML strategy beat simpler merger-arb strategies out of sample?</h3>
+<p><strong>Not demonstrably.</strong> The pre-specified engine has the best point estimate but its interval contains zero and all baseline means.</p>
+<p><img alt="05_backtest.png" src="assets/05_backtest.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>strategy</th>
+<th>trades (compl./term.)</th>
+<th>hit rate</th>
+<th>mean net / trade</th>
+<th>90% CI of mean</th>
+<th>max drawdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML engine (primary, w=0.25)</td>
+<td>6 (3/3)</td>
+<td>50%</td>
+<td>11.1%</td>
+<td>-6.4% .. 28.3%</td>
+<td>-31.4%</td>
+</tr>
+<tr>
+<td>Engine, raw model (w=1.0)</td>
+<td>7 (4/3)</td>
+<td>57%</td>
+<td>2.9%</td>
+<td>-17.5% .. 22.6%</td>
+<td>-45.2%</td>
+</tr>
+<tr>
+<td>(a) every deal</td>
+<td>15 (11/4)</td>
+<td>67%</td>
+<td>-0.7%</td>
+<td>-13.3% .. 10.9%</td>
+<td>-45.4%</td>
+</tr>
+<tr>
+<td>(b) spread &gt;= 5%</td>
+<td>11 (7/4)</td>
+<td>64%</td>
+<td>-0.8%</td>
+<td>-18.1% .. 15.2%</td>
+<td>-48.7%</td>
+</tr>
+<tr>
+<td>(c) implied P &gt;= 0.80</td>
+<td>11 (10/1)</td>
+<td>91%</td>
+<td>-3.9%</td>
+<td>-16.7% .. 3.1%</td>
+<td>-49.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three engine winners were deals every baseline also took; the engine also lost on all three terminated deals it entered, and the raw-model variant (w=1.0) erases most of the advantage. Price windows are truncated and outcome-conditioned, so baseline (a) is not an investable buy-everything strategy. See <code>docs/BACKTEST.md</code>.</p>
+<h3>8. What variables drive predictions and rankings?</h3>
+<p>Top mean |SHAP| (LightGBM, in-sample explanation): <code>acq_ret_252d</code>, <code>acq_rsi14</code>, <code>acq_vol_5d</code>, <code>acq_log_adv_usd_60d</code>, <code>macro_DFF</code>. Rate/curve variables (<code>macro_DFF</code>, <code>macro_DGS2</code>, <code>macro_T10Y2Y</code>) rank high, a warning that they proxy the calendar era rather than economics. In the leave-one-out ablation (logit) deal-structure features carry the most stable signal (dropping them lowers AUC from 0.86 to 0.66) while macro alone is uninformative. Engine <em>rankings</em> are driven by transparent economics: gross spread, expected horizon, assumed break price, costs, and the (shrunk, 25%-weighted) model probability. Nothing here is causal.</p>
+<p><img alt="02_outcome_model.png" src="assets/02_outcome_model.png" /></p>
+<h2>Marvell-Lumentum case study</h2>
+<p>Marvell (MRVL) agreed on 2026-11-02 to acquire Lumentum (LITE) for 4.5 MRVL shares per LITE share (fixed ratio, stock). At the 2026-11-30 close MRVL is 144.93, so the implied consideration is 652.18 against a LITE price of 550.74: a gross spread of 18.4%.</p>
+<p><img alt="06_mrvl_lite_case_study.png" src="assets/06_mrvl_lite_case_study.png" /></p>
+<p><strong>NO-TRADE rationale.</strong>
+1. 18.4% gross over about 450 expected remaining days is only about 15% annualised before costs.
+2. The market-implied completion probability is 52.4%, so the break scenario (-17.0% net) carries large weight; net outcomes are 11.4% (success), 8.1% (delay), -17.0% (break).
+3. Expected net return is -2.2% (annualised -1.7%): below the 1% and 8% minimums.
+4. The model's 57.8% is essentially the historical base rate with no usable deal-specific signal. Even with raw model weight 1.0 expected net return stays negative (-1.1% per docs/OPPORTUNITY_ENGINE.md), and the verdict was NO-TRADE in all 12 cells of the break-premium x model-weight sensitivity.
+5. Caveats: the break price is an assumption (LITE's pre-announcement close is above today's deal value, so it cannot serve as a break price); the deal's $3.2bn regulatory fee, shareholder votes and 2027-11-01 outside date are not modelled; the 4.5x MRVL short leg dominates risk and MRVL 20-day volatility exceeds 100% annualised; the fixed-ratio assumption should be verified against the filing.</p>
+<h2>Methodology and data lineage</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Script</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deal universe (curated registry, 37 deals)</td>
+<td><code>01_build_universe.py</code>, <code>02_resolve_ciks.py</code></td>
+<td><code>data/deal_universe.csv</code></td>
+</tr>
+<tr>
+<td>Prices (Yahoo for acquirers/benchmarks, Alpha Vantage free tier for delisted targets)</td>
+<td><code>03_fetch_market.py</code></td>
+<td><code>data/prices/</code></td>
+</tr>
+<tr>
+<td>Macro (FRED, conservative availability lags)</td>
+<td><code>04_fetch_macro.py</code></td>
+<td><code>data/macro/</code></td>
+</tr>
+<tr>
+<td>Coverage audit, spread panel</td>
+<td><code>06_coverage_audit.py</code>, <code>07_build_spread_panel.py</code></td>
+<td><code>data/prices/coverage_*.csv</code>, <code>data/processed/deal_spread_daily.csv</code></td>
+</tr>
+<tr>
+<td>Features (46 candidates, 35 used)</td>
+<td><code>08_build_features.py</code></td>
+<td><code>data/processed/deal_features.csv</code></td>
+</tr>
+<tr>
+<td>Outcome + time-to-event models</td>
+<td><code>09_train_models.py</code></td>
+<td><code>data/processed/model_predictions.csv</code>, <code>reports/</code></td>
+</tr>
+<tr>
+<td>Economics + opportunity engine</td>
+<td><code>10_opportunity_engine.py</code></td>
+<td><code>opportunity_daily.csv</code>, <code>opportunity_rankings.csv</code></td>
+</tr>
+<tr>
+<td>Walk-forward backtest</td>
+<td><code>11_backtest.py</code></td>
+<td><code>backtest_*.csv</code></td>
+</tr>
+<tr>
+<td>This report</td>
+<td><code>12_build_report.py</code></td>
+<td><code>reports/figures/</code>, <code>reports/site/</code>, <code>docs/RESEARCH_REPORT.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Leakage controls: no label or ex-post field is a feature; selection rules are label-free; imputation/scaling/calibration are fit in-fold; walk-forward training is purged by resolution date; target prices are excluded from the outcome model (survivorship); hyperparameters were fixed a priori; backtest entry is at t+1 close.</p>
+<p><img alt="01_data_coverage.png" src="assets/01_data_coverage.png" /></p>
+<p>Target-window coverage: median 70% (range 22-98%) across the 20 deals with target price rows. Macro series are latest-revised with a conservative lag, <strong>not</strong> true ALFRED vintages.</p>
+<h2>Limitations</h2>
+<ul>
+<li>N = 36 labeled deals; AUC standard error is about 0.08-0.10 even for a perfect estimation process.</li>
+<li>Price truncation is outcome-conditioned (completed deals keep their last ~100 sessions); 16 priced resolved deals, 12 completed vs 20/36 in the universe.</li>
+<li>Break price, costs, borrow fee, delay scenario and engine thresholds are assumptions; dividends, hard-to-borrow, margin and taxes are not modelled.</li>
+<li>Curated sector/domicile coding was done with knowledge of outcomes; deal values and regulatory-filing features are absent.</li>
+<li>Walk-forward probability is static per deal (computed at announcement + 3 sessions).</li>
+<li>The reliability curve for walk-forward predictions uses 3 bins of 9 deals; frequencies carry very large sampling error.</li>
+<li>Figures skipped for honesty: calibration of the time-to-event model (no stored parametric survival curve per deal; only median/10th/90th percentiles) and any target-side offer-premium analysis (delisted-target unaffected prices unavailable).</li>
+</ul>
+<h2>Reproducibility</h2>
+<pre><code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install -r requirements.txt
+python scripts/08_build_features.py &amp;&amp; python scripts/09_train_models.py
+python scripts/10_opportunity_engine.py &amp;&amp; python scripts/11_backtest.py
+python scripts/12_build_report.py     # figures + docs/RESEARCH_REPORT.md + reports/site/index.html
+cd reports/site &amp;&amp; python3 -m http.server 8080 --bind 0.0.0.0
+pytest -q
+</code></pre>
+<p>Scripts 01-07 re-pull data (network and API keys needed); processed outputs are committed so 08-12 run offline.</p>
+<h2>Repository layout</h2>
+<p><code>data/</code> (registry, prices samples, macro, processed), <code>marvell_arb/</code> (library), <code>scripts/</code> (01-12), <code>models/</code>, <code>reports/</code> (metrics, figures, site), <code>docs/</code> (SPEC_v3, DATA_COVERAGE, FEATURES, MODELS, OPPORTUNITY_ENGINE, BACKTEST, RESEARCH_REPORT), <code>tests/</code>.</p>
+<p><em>Figures:</em>
+* <code>reports/figures/01_data_coverage.png</code>: Data-coverage dashboard from coverage_summary.csv, price_coverage.csv, coverage_audit.csv and macro_series_master.csv.
+* <code>reports/figures/02_outcome_model.png</code>: Outcome model: reliability curves, AUC/Brier table (LOO vs purged walk-forward vs base rate) and SHAP importance, from model_predictions.csv, model_metrics.json, calibration_table.csv, feature_importance.csv.
+* <code>reports/figures/03_time_to_event.png</code>: Time-to-event: Kaplan-Meier of observed durations with the live-deal Weibull band, and LOO predicted vs actual resolution days (deal_universe.csv, model_predictions.csv, model_metrics.json).
+* <code>reports/figures/04_opportunity_engine.png</code>: Opportunity engine: probability distributions, spread vs expected net return coloured by verdict, and the top-ranked rows (opportunity_daily.csv).
+* <code>reports/figures/05_backtest.png</code>: Backtest: equity curves, mean net return per trade with 90% CI, and per-trade outcomes (backtest_equity_curves.csv, backtest_results.csv, backtest_trade_ledger.csv).
+* <code>reports/figures/06_mrvl_lite_case_study.png</code>: MRVL-LITE case study: prices, implied consideration vs LITE, gross spread, model vs market-implied probability, readout and timeline (MRVL.csv, LITE.csv, opportunity_daily.csv, model_predictions.csv).</p></main></body></html>
