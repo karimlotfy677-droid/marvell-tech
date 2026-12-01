@@ -113,3 +113,43 @@ POST_EVENT_DAYS = 20     # trading days of post-resolution path stored separatel
 EXPECTED_CLOSE = {
     "MRVL_LITE_2026": ("2027-11-01", "contractual_outside_date_8K_upper_bound"),
 }
+
+# ---- Phase 6/7: merger-arb economics, opportunity engine, backtest ----------
+OPPORTUNITY_DAILY_CSV = PROCESSED_DIR / "opportunity_daily.csv"
+OPPORTUNITY_RANKINGS_CSV = PROCESSED_DIR / "opportunity_rankings.csv"
+BACKTEST_RESULTS_CSV = PROCESSED_DIR / "backtest_results.csv"
+BACKTEST_LEDGER_CSV = PROCESSED_DIR / "backtest_trade_ledger.csv"
+BACKTEST_DEALS_CSV = PROCESSED_DIR / "backtest_deal_level.csv"
+BACKTEST_EQUITY_CSV = PROCESSED_DIR / "backtest_equity_curves.csv"
+
+# Every number below is an ASSUMPTION (no borrow/commission/break-price data are available for free) and was fixed
+# a priori, NOT tuned on backtest results. See docs/OPPORTUNITY_ENGINE.md.
+ECON = dict(
+    break_premium=0.30,        # assumed typical offer premium over the unaffected price; break price B = V / (1 + premium)
+    min_break_drop=0.10,       # break price is capped at price*(1-0.10): the downside is never assumed smaller than 10% of the price
+    slippage_bps_per_side=10.0,  # market-impact/bid-ask per side, per leg
+    commission_bps_per_side=2.0,
+    financing_spread=0.005,    # funding cost above the PIT fed-funds rate (DFF), annual, on long notional
+    borrow_fee=0.0075,         # annual borrow fee on the short acquirer leg (general-collateral ESTIMATE, not observed)
+    delay_multiplier=1.5,      # delayed-completion scenario: horizon x1.5
+    delay_weight=0.25,         # share of the success mass that is "delayed"
+    rf_fallback=0.04,          # used only if DFF is unavailable (flagged)
+    min_horizon_days=10.0,     # floor on the remaining-time estimate
+    min_tte_train=5,           # min resolved deals (resolved strictly before the decision date) to fit the point-in-time Weibull
+)
+ENGINE = dict(
+    model_weight=0.25,         # p_used = w*p_model + (1-w)*p_market_implied. Low w because the model shows no OOS skill (docs/MODELS.md)
+    require_model_edge=True,   # NO-TRADE unless p_model - p_implied >= min_raw_edge
+    min_raw_edge=0.05,
+    min_exp_net_return=0.01,   # expected NET return over the holding period must exceed 1%
+    min_exp_net_ann=0.08,      # ... and 8% annualised (simple)
+    max_downside_payoff=12.0,  # |net loss if break| / net gain if success
+    max_break_loss=0.40,       # net loss if the deal breaks above 40% -> too much tail risk
+    implied_tol=0.05,          # raw implied prob outside [-tol, 1+tol] => spread inconsistent with the break model
+)
+BACKTEST = dict(
+    entry_lag_sessions=1,      # decide on close of t, execute at close of t+1
+    baseline_spread_threshold=0.05,
+    baseline_implied_prob_threshold=0.80,
+    bootstrap_n=2000, seed=7,
+)
