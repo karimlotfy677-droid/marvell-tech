@@ -11,7 +11,9 @@ def test_identities_all_rows():
     assert np.allclose(P.gross_spread, P.implied_consideration - P.target_close, atol=1e-4)
     assert np.allclose(P.spread_pct, P.gross_spread / P.target_close, atol=1e-5)
     ok = P.days_to_expected_close > 0
-    assert np.allclose(P.annualized_spread[ok], (P.spread_pct * 365 / P.days_to_expected_close)[ok], atol=1e-5)
+    # stored values are rounded to 6 dp; annualization multiplies that error by 365/days (large close to the close date)
+    tol = 2e-6 * 365 / P.days_to_expected_close[ok] + 1e-5
+    assert (np.abs(P.annualized_spread[ok] - (P.spread_pct * 365 / P.days_to_expected_close)[ok]) <= tol).all()
     assert P.target_close.notna().all() and (P.target_close > 0).all()
 
 

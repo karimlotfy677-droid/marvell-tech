@@ -58,8 +58,12 @@ for _, d in u.iterrows():
     if not acq_ok: reasons.append(f"acquirer_price:{as_}")
     if not terms_ok: reasons.append("contract_terms_incomplete")
     if not usd: reasons.append("non_usd_currency")
+    # share of the deal's active-window weekdays that have a real target bar (weekday count ignores holidays, so
+    # slightly conservative). Alpha Vantage free tier gives only the last 100 bars => partial windows are visible.
+    nbd = len(pd.bdate_range(d.announce_date, end)) if ts == "ok" else 0
+    wcov = round(min(100.0, 100.0 * tn / nbd), 1) if nbd else None
     rows.append(dict(deal_id=d.deal_id, outcome=d.outcome, consideration_type=ct,
-                     target_ticker=d.target_ticker, target_status=ts, target_provider=tp, target_rows_in_window=tn,
+                     target_ticker=d.target_ticker, target_status=ts, target_provider=tp, target_rows_in_window=tn, target_window_coverage_pct=wcov,
                      acquirer_ticker=d.acquirer_ticker, acquirer_status=as_, acquirer_provider=ap, acquirer_rows_in_window=an,
                      target_price_usable=target_usable, terms_complete=bool(terms_ok),
                      usable_for_spread=bool(target_usable and acq_ok and terms_ok and usd),

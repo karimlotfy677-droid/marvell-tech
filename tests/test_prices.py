@@ -43,7 +43,7 @@ def test_coverage_ledger_consistent():
     cov = pd.read_csv(config.PRICE_COVERAGE_CSV)
     assert "provider" in cov.columns
     for _, r in cov[cov.status == "ok"].iterrows():
-        assert r.provider in ("yahoo", "stooq") and r.n_rows > 0
+        assert r.provider in ("yahoo", "stooq", "alphavantage") and r.n_rows > 0
     audit = pd.read_csv(config.PRICES_DIR / "coverage_audit.csv")
     uni = pd.read_csv(config.UNIVERSE_CSV)
     assert set(audit.deal_id) == set(uni.deal_id)          # no deal silently dropped

@@ -67,8 +67,8 @@ SCHEMAS: dict[str, dict] = {
         "unique": ["series_id"],
         "enums": {"kind": ["target", "acquirer", "benchmark"],
                   "status": ["ok", "no_data", "error", "skipped_no_ticker", "suspect_ticker_reuse",
-                             "provider_blocked"],
-                  "provider": ["yahoo", "stooq"]},
+                             "provider_blocked", "provider_rate_limited"],
+                  "provider": ["yahoo", "stooq", "alphavantage"]},
     },
     "deal_spread_daily": {
         "columns": [

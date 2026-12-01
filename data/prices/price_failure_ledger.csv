@@ -1,29 +1,12 @@
 series_id,kind,provider_symbol,status,detail,deals_affected
-TWC,target,TWC,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,CMCSA_TWC_2014
-BHI,target,BHI,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,HAL_BHI_2014
-ODP,target,ODP,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,SPLS_ODP_2015
-SPLS,acquirer,SPLS,suspect_ticker_reuse,"yahoo: series starts 2026-01-16 after deal announce 2015-02-04; likely a different, later issuer using a recycled ticker; NOT saved",SPLS_ODP_2015
-AGN,target,AGN,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,PFE_AGN_2015
-LNKD,target,LNKD,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,MSFT_LNKD_2016
-N,target,N,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,ORCL_N_2016
-WFM,target,WFM,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AMZN_WFM_2017
-OCLR,target,OCLR,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,LITE_OCLR_2018
-CA,target,CA,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AVGO_CA_2018
-WLTW,target,WLTW,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AON_WLTW_2020
-XLNX,target,XLNX,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AMD_XLNX_2020
-IPHI,target,IPHI,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,MRVL_IPHI_2020
-WORK,target,WORK,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,CRM_WORK_2020
-AJRD,target,AJRD,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,LMT_AJRD_2020
-NUAN,target,NUAN,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,MSFT_NUAN_2021
-ATVI,target,ATVI,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,MSFT_ATVI_2022
-TWTR,target,TWTR,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,MUSK_TWTR_2022
-VMW,target,VMW,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AVGO_VMW_2022
-SAVE,target,SAVE,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,JBLU_SAVE_2022
-HZNP,target,HZNP,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,AMGN_HZNP_2022
-SGEN,target,SGEN,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,PFE_SGEN_2023
-SPLK,target,SPLK,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,CSCO_SPLK_2023
-PXD,target,PXD,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,XOM_PXD_2023
-HES,target,HES,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,CVX_HES_2023
-X,target,X,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,NIPPON_X_2023
+N,target,N,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per)",ORCL_N_2016
+CA,target,CA,suspect_ticker_reuse,alphavantage: last bar 2026-05-07 is -2740d from AVGO_CA_2018 closing 2018-11-05 (>10d): not the same security; NOT saved,AVGO_CA_2018
+SGEN,target,SGEN,suspect_ticker_reuse,alphavantage: last bar 2024-01-09 is -26d from PFE_SGEN_2023 closing 2023-12-14 (>10d): not the same security; NOT saved,PFE_SGEN_2023
+SPLK,target,SPLK,suspect_ticker_reuse,alphavantage: last bar 2024-09-04 is -170d from CSCO_SPLK_2023 closing 2024-03-18 (>10d): not the same security; NOT saved,CSCO_SPLK_2023
 ANSS,target,ANSS,suspect_ticker_reuse,"yahoo: series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved",SNPS_ANSS_2024
-DFS,target,DFS,provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,COF_DFS_2024
+ODP,target,ODP,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",SPLS_ODP_2015
+SPLS,acquirer,SPLS,provider_rate_limited,"alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",SPLS_ODP_2015
+AGN,target,AGN,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",PFE_AGN_2015
+WLTW,target,WLTW,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",AON_WLTW_2020
+AJRD,target,AJRD,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",LMT_AJRD_2020
+SAVE,target,SAVE,provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",JBLU_SAVE_2022

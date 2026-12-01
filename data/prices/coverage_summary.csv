@@ -1,6 +1,6 @@
 outcome,n_deals,target_price_usable,usable_for_spread,target_price_missing,not_usable_for_spread,pct_usable_for_spread
 active,1,1,1,0,0,100.0
-completed,20,0,0,20,20,0.0
+completed,20,14,12,6,8,60.0
 terminated,15,4,4,11,11,26.7
 withdrawn,1,1,0,0,1,0.0
-ALL,37,6,5,31,32,13.5
+ALL,37,20,17,17,20,45.9

@@ -1,64 +1,36 @@
 series_id,kind,provider_symbol,status,n_rows,first_date,last_date,retrieved_at,detail,provider
 T,acquirer,T,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:47Z,,yahoo
-TWC,target,TWC,provider_blocked,0,,,2026-12-01T12:35:49Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 CMCSA,acquirer,CMCSA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:49Z,,yahoo
-BHI,target,BHI,provider_blocked,0,,,2026-12-01T12:35:50Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 HAL,acquirer,HAL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:50Z,,yahoo
-ODP,target,ODP,provider_blocked,0,,,2026-12-01T12:35:50Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
-SPLS,acquirer,SPLS,suspect_ticker_reuse,219,2026-01-16,2026-11-30,2026-12-01T12:35:50Z,"yahoo: series starts 2026-01-16 after deal announce 2015-02-04; likely a different, later issuer using a recycled ticker; NOT saved",yahoo
-AGN,target,AGN,provider_blocked,0,,,2026-12-01T12:35:51Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 PFE,acquirer,PFE,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:51Z,,yahoo
-LNKD,target,LNKD,provider_blocked,0,,,2026-12-01T12:35:51Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 MSFT,acquirer,MSFT,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:51Z,,yahoo
-N,target,N,provider_blocked,0,,,2026-12-01T12:35:52Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 ORCL,acquirer,ORCL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:52Z,,yahoo
 NXPI,target,NXPI,ok,4104,2010-08-06,2026-11-30,2026-12-01T12:35:53Z,,yahoo
 QCOM,acquirer,QCOM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:53Z,,yahoo
-WFM,target,WFM,provider_blocked,0,,,2026-12-01T12:35:54Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 AMZN,acquirer,AMZN,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:54Z,,yahoo
 AVGO,acquirer,AVGO,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:54Z,,yahoo
-OCLR,target,OCLR,provider_blocked,0,,,2026-12-01T12:35:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 LITE,acquirer,LITE,ok,2856,2015-07-23,2026-11-30,2026-12-01T12:35:55Z,,yahoo
-CA,target,CA,provider_blocked,0,,,2026-12-01T12:35:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 V,acquirer,V,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:55Z,,yahoo
-WLTW,target,WLTW,provider_blocked,0,,,2026-12-01T12:35:56Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 AON,acquirer,AON,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:56Z,,yahoo
 NVDA,acquirer,NVDA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:57Z,,yahoo
-XLNX,target,XLNX,provider_blocked,0,,,2026-12-01T12:35:57Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 AMD,acquirer,AMD,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:57Z,,yahoo
-IPHI,target,IPHI,provider_blocked,0,,,2026-12-01T12:35:57Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 MRVL,acquirer,MRVL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:58Z,,yahoo
-WORK,target,WORK,provider_blocked,0,,,2026-12-01T12:35:58Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 CRM,acquirer,CRM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:58Z,,yahoo
-AJRD,target,AJRD,provider_blocked,0,,,2026-12-01T12:35:59Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 LMT,acquirer,LMT,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:35:59Z,,yahoo
-NUAN,target,NUAN,provider_blocked,0,,,2026-12-01T12:35:59Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
-ATVI,target,ATVI,provider_blocked,0,,,2026-12-01T12:36:00Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 TSEM,target,TSEM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:00Z,,yahoo
 INTC,acquirer,INTC,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:00Z,,yahoo
-TWTR,target,TWTR,provider_blocked,0,,,2026-12-01T12:36:01Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
-VMW,target,VMW,provider_blocked,0,,,2026-12-01T12:36:01Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
-SAVE,target,SAVE,provider_blocked,0,,,2026-12-01T12:36:01Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 JBLU,acquirer,JBLU,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:01Z,,yahoo
 ADBE,acquirer,ADBE,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:02Z,,yahoo
 ACI,target,ACI,ok,1615,2020-06-26,2026-11-30,2026-12-01T12:36:02Z,,yahoo
 KR,acquirer,KR,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:02Z,,yahoo
-HZNP,target,HZNP,provider_blocked,0,,,2026-12-01T12:36:03Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 AMGN,acquirer,AMGN,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:03Z,,yahoo
-SGEN,target,SGEN,provider_blocked,0,,,2026-12-01T12:36:04Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 CPRI,target,CPRI,ok,3760,2011-12-15,2026-11-30,2026-12-01T12:36:04Z,,yahoo
 TPR,acquirer,TPR,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:04Z,,yahoo
-SPLK,target,SPLK,provider_blocked,0,,,2026-12-01T12:36:05Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 CSCO,acquirer,CSCO,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:05Z,,yahoo
-PXD,target,PXD,provider_blocked,0,,,2026-12-01T12:36:05Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 XOM,acquirer,XOM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:05Z,,yahoo
-HES,target,HES,provider_blocked,0,,,2026-12-01T12:36:06Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 CVX,acquirer,CVX,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:06Z,,yahoo
-X,target,X,provider_blocked,0,,,2026-12-01T12:36:07Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 5401.T,acquirer,5401.T,ok,4155,2010-01-04,2026-12-01,2026-12-01T12:36:07Z,,yahoo
-ANSS,target,ANSS,suspect_ticker_reuse,5,2026-11-23,2026-11-30,2026-12-01T12:36:07Z,"yahoo: series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved",yahoo
 SNPS,acquirer,SNPS,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:07Z,,yahoo
-DFS,target,DFS,provider_blocked,0,,,2026-12-01T12:36:08Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed,
 COF,acquirer,COF,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:08Z,,yahoo
 SPX,benchmark,^GSPC,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:09Z,,yahoo
 SPY,benchmark,SPY,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:09Z,,yahoo
@@ -69,3 +41,31 @@ SOX,benchmark,^SOX,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:11Z,,yahoo
 SMH,benchmark,SMH,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:11Z,,yahoo
 MNA,benchmark,MNA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:36:12Z,,yahoo
 ARB,benchmark,ARB,ok,1648,2020-05-11,2026-11-30,2026-12-01T12:36:12Z,,yahoo
+LNKD,target,LNKD,ok,100,2016-07-28,2016-12-16,2026-12-01T13:25:08Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+WFM,target,WFM,ok,100,2017-04-06,2017-08-28,2026-12-01T13:25:25Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+OCLR,target,OCLR,ok,100,2018-07-19,2018-12-10,2026-12-01T13:25:40Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+XLNX,target,XLNX,ok,100,2021-09-23,2022-02-14,2026-12-01T13:26:10Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+IPHI,target,IPHI,ok,100,2020-11-24,2021-04-20,2026-12-01T13:26:25Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+WORK,target,WORK,ok,4,2021-07-22,2021-07-27,2026-12-01T13:26:40Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+NUAN,target,NUAN,ok,100,2021-10-12,2022-03-04,2026-12-01T13:26:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+ATVI,target,ATVI,ok,100,2023-05-23,2023-10-13,2026-12-01T13:27:10Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+TWTR,target,TWTR,ok,100,2022-06-08,2022-10-28,2026-12-01T13:27:25Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+VMW,target,VMW,ok,100,2023-07-05,2023-11-22,2026-12-01T13:27:40Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+HZNP,target,HZNP,ok,100,2023-05-16,2023-10-06,2026-12-01T13:27:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+PXD,target,PXD,ok,100,2023-12-11,2024-05-03,2026-12-01T13:28:40Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+HES,target,HES,ok,100,2025-02-25,2025-07-18,2026-12-01T13:28:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+X,target,X,ok,100,2025-01-27,2025-06-18,2026-12-01T13:29:10Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+DFS,target,DFS,ok,100,2024-12-20,2025-05-16,2026-12-01T13:29:40Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+TWC,target,TWC,ok,94,2016-01-04,2016-05-17,2026-12-01T13:29:55Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+BHI,target,BHI,ok,100,2017-02-10,2017-07-05,2026-12-01T13:30:10Z,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage compact,alphavantage
+N,target,N,provider_rate_limited,0,,,2026-12-01T13:31:36Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per)",
+CA,target,CA,suspect_ticker_reuse,100,2025-12-12,2026-05-07,2026-12-01T13:31:37Z,alphavantage: last bar 2026-05-07 is -2740d from AVGO_CA_2018 closing 2018-11-05 (>10d): not the same security; NOT saved,alphavantage
+SGEN,target,SGEN,suspect_ticker_reuse,100,2023-08-01,2024-01-09,2026-12-01T13:31:37Z,alphavantage: last bar 2024-01-09 is -26d from PFE_SGEN_2023 closing 2023-12-14 (>10d): not the same security; NOT saved,alphavantage
+SPLK,target,SPLK,suspect_ticker_reuse,100,2023-12-05,2024-09-04,2026-12-01T13:31:38Z,alphavantage: last bar 2024-09-04 is -170d from CSCO_SPLK_2023 closing 2024-03-18 (>10d): not the same security; NOT saved,alphavantage
+ANSS,target,ANSS,suspect_ticker_reuse,5,2026-11-23,2026-11-30,2026-12-01T13:31:38Z,"yahoo: series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved",yahoo
+ODP,target,ODP,provider_rate_limited,0,,,2026-12-01T13:31:38Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",
+SPLS,acquirer,SPLS,provider_rate_limited,0,,,2026-12-01T13:31:38Z,"alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",
+AGN,target,AGN,provider_rate_limited,0,,,2026-12-01T13:31:38Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",
+WLTW,target,WLTW,provider_rate_limited,0,,,2026-12-01T13:31:38Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",
+AJRD,target,AJRD,provider_rate_limited,0,,,2026-12-01T13:31:38Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",
+SAVE,target,SAVE,provider_rate_limited,0,,,2026-12-01T13:31:39Z,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called",

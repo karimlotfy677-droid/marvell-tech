@@ -22,3 +22,7 @@ data/prices/*.csv
 !data/prices/coverage_audit.csv
 !data/prices/coverage_summary.csv
 !data/prices/price_failure_ledger.csv
+
+# secrets
+.secrets/
+*.key

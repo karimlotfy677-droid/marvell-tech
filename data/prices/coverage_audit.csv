@@ -1,38 +1,38 @@
-deal_id,outcome,consideration_type,target_ticker,target_status,target_provider,target_rows_in_window,acquirer_ticker,acquirer_status,acquirer_provider,acquirer_rows_in_window,target_price_usable,terms_complete,usable_for_spread,exclusion_reasons,target_detail
-T_TMUS_2011,terminated,cash,,not_public,,0,T,not_required,,0,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
-CMCSA_TWC_2014,terminated,stock,TWC,provider_blocked,,0,CMCSA,ok,yahoo,301,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-HAL_BHI_2014,terminated,mixed,BHI,provider_blocked,,0,HAL,ok,yahoo,365,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-SPLS_ODP_2015,terminated,mixed,ODP,provider_blocked,,0,SPLS,suspect_ticker_reuse,yahoo,0,False,True,False,target_price:provider_blocked; acquirer_price:suspect_ticker_reuse,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-PFE_AGN_2015,terminated,stock,AGN,provider_blocked,,0,PFE,ok,yahoo,92,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-MSFT_LNKD_2016,completed,cash,LNKD,provider_blocked,,0,MSFT,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-ORCL_N_2016,completed,cash,N,provider_blocked,,0,ORCL,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-QCOM_NXPI_2016,terminated,cash,NXPI,ok,yahoo,439,QCOM,not_required,,0,True,True,True,,
-AMZN_WFM_2017,completed,cash,WFM,provider_blocked,,0,AMZN,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-AVGO_QCOM_2017,withdrawn,mixed,QCOM,ok,yahoo,88,AVGO,ok,yahoo,88,True,False,False,contract_terms_incomplete,
-LITE_OCLR_2018,completed,mixed,OCLR,provider_blocked,,0,LITE,ok,yahoo,190,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-AVGO_CA_2018,completed,cash,CA,provider_blocked,,0,AVGO,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-V_PLAID_2020,terminated,cash,,not_public,,0,V,not_required,,0,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
-AON_WLTW_2020,terminated,stock,WLTW,provider_blocked,,0,AON,ok,yahoo,343,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-NVDA_ARM_2020,terminated,mixed,,not_public,,0,NVDA,ok,yahoo,355,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
-AMD_XLNX_2020,completed,stock,XLNX,provider_blocked,,0,AMD,ok,yahoo,328,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-MRVL_IPHI_2020,completed,mixed,IPHI,provider_blocked,,0,MRVL,ok,yahoo,118,False,False,False,target_price:provider_blocked; contract_terms_incomplete,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-CRM_WORK_2020,completed,mixed,WORK,provider_blocked,,0,CRM,ok,yahoo,160,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-LMT_AJRD_2020,terminated,cash,AJRD,provider_blocked,,0,LMT,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-MSFT_NUAN_2021,completed,cash,NUAN,provider_blocked,,0,MSFT,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-MSFT_ATVI_2022,completed,cash,ATVI,provider_blocked,,0,MSFT,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-INTC_TSEM_2022,terminated,cash,TSEM,ok,yahoo,377,INTC,not_required,,0,True,True,True,,
-MUSK_TWTR_2022,completed,cash,TWTR,provider_blocked,,0,,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-AVGO_VMW_2022,completed,mixed,VMW,provider_blocked,,0,AVGO,ok,yahoo,376,False,False,False,target_price:provider_blocked; contract_terms_incomplete,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-JBLU_SAVE_2022,terminated,cash,SAVE,provider_blocked,,0,JBLU,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-ADBE_FIGMA_2022,terminated,mixed,,not_public,,0,ADBE,ok,yahoo,317,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
-KR_ACI_2022,terminated,cash,ACI,ok,yahoo,542,KR,not_required,,0,True,True,True,,
-AMGN_HZNP_2022,completed,cash,HZNP,provider_blocked,,0,AMGN,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-PFE_SGEN_2023,completed,cash,SGEN,provider_blocked,,0,PFE,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-TPR_CPRI_2023,terminated,cash,CPRI,ok,yahoo,322,TPR,not_required,,0,True,True,True,,
-CSCO_SPLK_2023,completed,cash,SPLK,provider_blocked,,0,CSCO,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-XOM_PXD_2023,completed,stock,PXD,provider_blocked,,0,XOM,ok,yahoo,142,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-CVX_HES_2023,completed,stock,HES,provider_blocked,,0,CVX,ok,yahoo,435,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-NIPPON_X_2023,completed,cash,X,provider_blocked,,0,5401.T,not_required,,0,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-SNPS_ANSS_2024,completed,mixed,ANSS,suspect_ticker_reuse,yahoo,0,SNPS,ok,yahoo,377,False,True,False,target_price:suspect_ticker_reuse,"yahoo: series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved"
-COF_DFS_2024,completed,stock,DFS,provider_blocked,,0,COF,ok,yahoo,312,False,True,False,target_price:provider_blocked,yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed
-MRVL_LITE_2026,active,stock,LITE,ok,yahoo,20,MRVL,ok,yahoo,20,True,True,True,,
+deal_id,outcome,consideration_type,target_ticker,target_status,target_provider,target_rows_in_window,target_window_coverage_pct,acquirer_ticker,acquirer_status,acquirer_provider,acquirer_rows_in_window,target_price_usable,terms_complete,usable_for_spread,exclusion_reasons,target_detail
+T_TMUS_2011,terminated,cash,,not_public,,0,,T,not_required,,0,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
+CMCSA_TWC_2014,terminated,stock,TWC,no_rows_in_window,alphavantage,0,,CMCSA,ok,yahoo,301,False,True,False,target_price:no_rows_in_window,
+HAL_BHI_2014,terminated,mixed,BHI,no_rows_in_window,alphavantage,0,,HAL,ok,yahoo,365,False,True,False,target_price:no_rows_in_window,
+SPLS_ODP_2015,terminated,mixed,ODP,provider_rate_limited,,0,,SPLS,provider_rate_limited,,0,False,True,False,target_price:provider_rate_limited; acquirer_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called"
+PFE_AGN_2015,terminated,stock,AGN,provider_rate_limited,,0,,PFE,ok,yahoo,92,False,True,False,target_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called"
+MSFT_LNKD_2016,completed,cash,LNKD,ok,alphavantage,94,72.9,MSFT,not_required,,0,True,True,True,,
+ORCL_N_2016,completed,cash,N,provider_rate_limited,,0,,ORCL,not_required,,0,False,True,False,target_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per)"
+QCOM_NXPI_2016,terminated,cash,NXPI,ok,yahoo,439,96.3,QCOM,not_required,,0,True,True,True,,
+AMZN_WFM_2017,completed,cash,WFM,ok,alphavantage,51,98.1,AMZN,not_required,,0,True,True,True,,
+AVGO_QCOM_2017,withdrawn,mixed,QCOM,ok,yahoo,88,94.6,AVGO,ok,yahoo,88,True,False,False,contract_terms_incomplete,
+LITE_OCLR_2018,completed,mixed,OCLR,ok,alphavantage,100,51.0,LITE,ok,yahoo,190,True,True,True,,
+AVGO_CA_2018,completed,cash,CA,suspect_ticker_reuse,alphavantage,0,,AVGO,not_required,,0,False,True,False,target_price:suspect_ticker_reuse,alphavantage: last bar 2026-05-07 is -2740d from AVGO_CA_2018 closing 2018-11-05 (>10d): not the same security; NOT saved
+V_PLAID_2020,terminated,cash,,not_public,,0,,V,not_required,,0,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
+AON_WLTW_2020,terminated,stock,WLTW,provider_rate_limited,,0,,AON,ok,yahoo,343,False,True,False,target_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called"
+NVDA_ARM_2020,terminated,mixed,,not_public,,0,,NVDA,ok,yahoo,355,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
+AMD_XLNX_2020,completed,stock,XLNX,ok,alphavantage,100,29.4,AMD,ok,yahoo,328,True,True,True,,
+MRVL_IPHI_2020,completed,mixed,IPHI,ok,alphavantage,100,80.6,MRVL,ok,yahoo,118,True,False,False,contract_terms_incomplete,
+CRM_WORK_2020,completed,mixed,WORK,no_rows_in_window,alphavantage,0,,CRM,ok,yahoo,160,False,True,False,target_price:no_rows_in_window,
+LMT_AJRD_2020,terminated,cash,AJRD,provider_rate_limited,,0,,LMT,not_required,,0,False,True,False,target_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called"
+MSFT_NUAN_2021,completed,cash,NUAN,ok,alphavantage,100,42.6,MSFT,not_required,,0,True,True,True,,
+MSFT_ATVI_2022,completed,cash,ATVI,ok,alphavantage,100,22.0,MSFT,not_required,,0,True,True,True,,
+INTC_TSEM_2022,terminated,cash,TSEM,ok,yahoo,377,96.2,INTC,not_required,,0,True,True,True,,
+MUSK_TWTR_2022,completed,cash,TWTR,ok,alphavantage,99,73.9,,not_required,,0,True,True,True,,
+AVGO_VMW_2022,completed,mixed,VMW,ok,alphavantage,100,25.6,AVGO,ok,yahoo,376,True,False,False,contract_terms_incomplete,
+JBLU_SAVE_2022,terminated,cash,SAVE,provider_rate_limited,,0,,JBLU,not_required,,0,False,True,False,target_price:provider_rate_limited,"yahoo: no rows; stooq: BLOCKED/unavailable (control probe AAPL failed: RuntimeError('Stooq HTTP 404')); not bypassed; alphavantage: RATE_LIMITED earlier this run ({     ""Information"": ""We have detected your API key as ***REDACTED*** and our standard API rate limit is 25 requests per); not called"
+ADBE_FIGMA_2022,terminated,mixed,,not_public,,0,,ADBE,ok,yahoo,317,False,False,False,target_price:not_public; contract_terms_incomplete,private/subsidiary target
+KR_ACI_2022,terminated,cash,ACI,ok,yahoo,542,96.3,KR,not_required,,0,True,True,True,,
+AMGN_HZNP_2022,completed,cash,HZNP,ok,alphavantage,100,46.5,AMGN,not_required,,0,True,True,True,,
+PFE_SGEN_2023,completed,cash,SGEN,suspect_ticker_reuse,alphavantage,0,,PFE,not_required,,0,False,True,False,target_price:suspect_ticker_reuse,alphavantage: last bar 2024-01-09 is -26d from PFE_SGEN_2023 closing 2023-12-14 (>10d): not the same security; NOT saved
+TPR_CPRI_2023,terminated,cash,CPRI,ok,yahoo,322,96.7,TPR,not_required,,0,True,True,True,,
+CSCO_SPLK_2023,completed,cash,SPLK,suspect_ticker_reuse,alphavantage,0,,CSCO,not_required,,0,False,True,False,target_price:suspect_ticker_reuse,alphavantage: last bar 2024-09-04 is -170d from CSCO_SPLK_2023 closing 2024-03-18 (>10d): not the same security; NOT saved
+XOM_PXD_2023,completed,stock,PXD,ok,alphavantage,100,67.6,XOM,ok,yahoo,142,True,True,True,,
+CVX_HES_2023,completed,stock,HES,ok,alphavantage,100,22.0,CVX,ok,yahoo,435,True,True,True,,
+NIPPON_X_2023,completed,cash,X,ok,alphavantage,100,25.4,5401.T,not_required,,0,True,True,True,,
+SNPS_ANSS_2024,completed,mixed,ANSS,suspect_ticker_reuse,yahoo,0,,SNPS,ok,yahoo,377,False,True,False,target_price:suspect_ticker_reuse,"yahoo: series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved"
+COF_DFS_2024,completed,stock,DFS,ok,alphavantage,100,30.8,COF,ok,yahoo,312,True,True,True,,
+MRVL_LITE_2026,active,stock,LITE,ok,yahoo,20,90.9,MRVL,ok,yahoo,20,True,True,True,,
