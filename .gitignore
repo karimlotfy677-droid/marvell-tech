@@ -8,3 +8,14 @@ data/raw/
 data/prices/_full/
 *.parquet
 .env
+
+# Prices: full pull (~30MB) is regenerable via scripts/03; commit only the case-study + benchmark sample and the ledger.
+data/prices/*.csv
+!data/prices/price_coverage.csv
+!data/prices/MRVL.csv
+!data/prices/LITE.csv
+!data/prices/SPY.csv
+!data/prices/_GSPC.csv
+!data/prices/_SOX.csv
+!data/prices/_VIX.csv
+!data/prices/MNA.csv

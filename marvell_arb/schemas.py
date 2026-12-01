@@ -66,7 +66,7 @@ SCHEMAS: dict[str, dict] = {
         "required": ["series_id", "kind", "provider_symbol", "status", "n_rows", "retrieved_at"],
         "unique": ["series_id"],
         "enums": {"kind": ["target", "acquirer", "benchmark"],
-                  "status": ["ok", "no_data", "error", "skipped_no_ticker"]},
+                  "status": ["ok", "no_data", "error", "skipped_no_ticker", "suspect_ticker_reuse"]},
     },
     "macro_series_master": {
         "columns": [

@@ -20,10 +20,11 @@ class ThrottledSession:
     """requests wrapper: min-interval throttle, bounded exponential-backoff retries,
     on-disk response cache keyed by URL (cache stores status + body + retrieved_at)."""
 
-    def __init__(self, user_agent: str, max_rps: float, cache_dir: Path | None = None,
+    def __init__(self, user_agent: str | None, max_rps: float, cache_dir: Path | None = None,
                  max_retries: int = 4):
         self.s = requests.Session()
-        self.s.headers.update({"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"})
+        if user_agent:   # FRED stalls on custom UAs (observed); pass None to keep the requests default
+            self.s.headers.update({"User-Agent": user_agent})
         self.min_interval = 1.0 / max_rps
         self._last = 0.0
         self._lock = threading.Lock()
@@ -79,11 +80,13 @@ def sec_session() -> ThrottledSession:
 def write_csv(df: pd.DataFrame, path: Path, schema_name: str) -> Path:
     """Validate against the named schema, enforce column order, then write UTF-8 CSV.
     Missing values are written as blank (never 0 / N/A)."""
+    cols = [c for c, _ in SCHEMAS[schema_name]["columns"]]
+    if set(df.columns) == set(cols):
+        df = df[cols]          # enforce documented column order
     errs = validate_df(df, schema_name)
     if errs:
         raise ValueError(f"{schema_name} schema validation failed for {path}: {errs}")
     path.parent.mkdir(parents=True, exist_ok=True)
-    cols = [c for c, _ in SCHEMAS[schema_name]["columns"]]
     df[cols].to_csv(path, index=False, encoding="utf-8")
     return path
 

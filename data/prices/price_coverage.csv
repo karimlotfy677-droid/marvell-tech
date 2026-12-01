@@ -1,0 +1,71 @@
+series_id,kind,provider_symbol,status,n_rows,first_date,last_date,retrieved_at,detail
+T,acquirer,T,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:22Z,
+TWC,target,TWC,no_data,0,,,2026-12-01T12:19:24Z,provider returned no rows (delisted/renamed/unknown symbol?)
+CMCSA,acquirer,CMCSA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:24Z,
+BHI,target,BHI,no_data,0,,,2026-12-01T12:19:25Z,provider returned no rows (delisted/renamed/unknown symbol?)
+HAL,acquirer,HAL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:25Z,
+ODP,target,ODP,no_data,0,,,2026-12-01T12:19:26Z,provider returned no rows (delisted/renamed/unknown symbol?)
+SPLS,acquirer,SPLS,suspect_ticker_reuse,219,2026-01-16,2026-11-30,2026-12-01T12:19:26Z,"series starts 2026-01-16 after deal announce 2015-02-04; likely a different, later issuer using a recycled ticker; NOT saved"
+AGN,target,AGN,no_data,0,,,2026-12-01T12:19:26Z,provider returned no rows (delisted/renamed/unknown symbol?)
+PFE,acquirer,PFE,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:26Z,
+LNKD,target,LNKD,no_data,0,,,2026-12-01T12:19:27Z,provider returned no rows (delisted/renamed/unknown symbol?)
+MSFT,acquirer,MSFT,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:27Z,
+N,target,N,no_data,0,,,2026-12-01T12:19:27Z,provider returned no rows (delisted/renamed/unknown symbol?)
+ORCL,acquirer,ORCL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:27Z,
+NXPI,target,NXPI,ok,4104,2010-08-06,2026-11-30,2026-12-01T12:19:28Z,
+QCOM,acquirer,QCOM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:28Z,
+WFM,target,WFM,no_data,0,,,2026-12-01T12:19:29Z,provider returned no rows (delisted/renamed/unknown symbol?)
+AMZN,acquirer,AMZN,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:29Z,
+AVGO,acquirer,AVGO,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:29Z,
+OCLR,target,OCLR,no_data,0,,,2026-12-01T12:19:30Z,provider returned no rows (delisted/renamed/unknown symbol?)
+LITE,acquirer,LITE,ok,2856,2015-07-23,2026-11-30,2026-12-01T12:19:30Z,
+CA,target,CA,no_data,0,,,2026-12-01T12:19:30Z,provider returned no rows (delisted/renamed/unknown symbol?)
+V,acquirer,V,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:30Z,
+WLTW,target,WLTW,no_data,0,,,2026-12-01T12:19:31Z,provider returned no rows (delisted/renamed/unknown symbol?)
+AON,acquirer,AON,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:31Z,
+NVDA,acquirer,NVDA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:31Z,
+XLNX,target,XLNX,no_data,0,,,2026-12-01T12:19:32Z,provider returned no rows (delisted/renamed/unknown symbol?)
+AMD,acquirer,AMD,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:32Z,
+IPHI,target,IPHI,no_data,0,,,2026-12-01T12:19:32Z,provider returned no rows (delisted/renamed/unknown symbol?)
+MRVL,acquirer,MRVL,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:32Z,
+WORK,target,WORK,no_data,0,,,2026-12-01T12:19:33Z,provider returned no rows (delisted/renamed/unknown symbol?)
+CRM,acquirer,CRM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:33Z,
+AJRD,target,AJRD,no_data,0,,,2026-12-01T12:19:33Z,provider returned no rows (delisted/renamed/unknown symbol?)
+LMT,acquirer,LMT,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:34Z,
+NUAN,target,NUAN,no_data,0,,,2026-12-01T12:19:34Z,provider returned no rows (delisted/renamed/unknown symbol?)
+ATVI,target,ATVI,no_data,0,,,2026-12-01T12:19:34Z,provider returned no rows (delisted/renamed/unknown symbol?)
+TSEM,target,TSEM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:35Z,
+INTC,acquirer,INTC,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:35Z,
+TWTR,target,TWTR,no_data,0,,,2026-12-01T12:19:35Z,provider returned no rows (delisted/renamed/unknown symbol?)
+VMW,target,VMW,no_data,0,,,2026-12-01T12:19:36Z,provider returned no rows (delisted/renamed/unknown symbol?)
+SAVE,target,SAVE,no_data,0,,,2026-12-01T12:19:36Z,provider returned no rows (delisted/renamed/unknown symbol?)
+JBLU,acquirer,JBLU,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:36Z,
+ADBE,acquirer,ADBE,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:36Z,
+ACI,target,ACI,ok,1615,2020-06-26,2026-11-30,2026-12-01T12:19:37Z,
+KR,acquirer,KR,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:37Z,
+HZNP,target,HZNP,no_data,0,,,2026-12-01T12:19:37Z,provider returned no rows (delisted/renamed/unknown symbol?)
+AMGN,acquirer,AMGN,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:38Z,
+SGEN,target,SGEN,no_data,0,,,2026-12-01T12:19:38Z,provider returned no rows (delisted/renamed/unknown symbol?)
+CPRI,target,CPRI,ok,3760,2011-12-15,2026-11-30,2026-12-01T12:19:38Z,
+TPR,acquirer,TPR,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:38Z,
+SPLK,target,SPLK,no_data,0,,,2026-12-01T12:19:39Z,provider returned no rows (delisted/renamed/unknown symbol?)
+CSCO,acquirer,CSCO,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:39Z,
+PXD,target,PXD,no_data,0,,,2026-12-01T12:19:39Z,provider returned no rows (delisted/renamed/unknown symbol?)
+XOM,acquirer,XOM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:40Z,
+HES,target,HES,no_data,0,,,2026-12-01T12:19:40Z,provider returned no rows (delisted/renamed/unknown symbol?)
+CVX,acquirer,CVX,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:40Z,
+X,target,X,no_data,0,,,2026-12-01T12:19:41Z,provider returned no rows (delisted/renamed/unknown symbol?)
+5401.T,acquirer,5401.T,ok,4155,2010-01-04,2026-12-01,2026-12-01T12:19:41Z,
+ANSS,target,ANSS,suspect_ticker_reuse,5,2026-11-23,2026-11-30,2026-12-01T12:19:41Z,"series starts 2026-11-23 after deal announce 2024-01-16; likely a different, later issuer using a recycled ticker; NOT saved"
+SNPS,acquirer,SNPS,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:41Z,
+DFS,target,DFS,no_data,0,,,2026-12-01T12:19:42Z,provider returned no rows (delisted/renamed/unknown symbol?)
+COF,acquirer,COF,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:42Z,
+SPX,benchmark,^GSPC,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:42Z,
+SPY,benchmark,SPY,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:43Z,
+QQQ,benchmark,QQQ,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:43Z,
+IWM,benchmark,IWM,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:43Z,
+VIX,benchmark,^VIX,ok,4257,2010-01-04,2026-12-01,2026-12-01T12:19:44Z,
+SOX,benchmark,^SOX,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:44Z,
+SMH,benchmark,SMH,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:44Z,
+MNA,benchmark,MNA,ok,4253,2010-01-04,2026-11-30,2026-12-01T12:19:45Z,
+ARB,benchmark,ARB,ok,1648,2020-05-11,2026-11-30,2026-12-01T12:19:45Z,
