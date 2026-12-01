@@ -7,3 +7,4 @@ lightgbm
 scikit-learn
 matplotlib
 shap
+lifelines
