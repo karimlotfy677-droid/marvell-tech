@@ -16,7 +16,8 @@ panel = panel.reset_index(drop=True)
 rf = O.rf_asof(panel.date, O.rf_series())
 T = O.pit_remaining_days(panel, feats, uni)
 pm = O.model_probability_table(pred)
-d = O.run_engine(panel, pm, T, rf)
+ev = pd.to_datetime(feats.set_index('deal_id').eval_date)  # model prob usable only after its feature eval date
+d = O.run_engine(panel, pm, T, rf, model_ready=ev)
 d["rf_is_fallback"] = False
 d["days_since_announce"] = (d.date - d.deal_id.map(uni.announce_date)).dt.days
 d["is_live"] = d.deal_status_asof.eq("pending") & d.deal_id.eq("MRVL_LITE_2026")

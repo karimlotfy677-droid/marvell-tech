@@ -46,8 +46,8 @@ The LOO/LOAO probabilities are never used (they train on the future). The model 
 All thresholds are a-priori assumptions in `config.ENGINE`; they were not tuned.
 
 ## Results on the historical panel (2,823 deal-dates; descriptive, not performance)
-651 deal-dates TRADE / 2,172 NO-TRADE. TRADE dates by deal: KR_ACI 436, NIPPON_X 82, MUSK_TWTR 81, MSFT_ATVI 32, TPR_CPRI 16, INTC_TSEM 4. (KR_ACI and TPR_CPRI/INTC_TSEM were later terminated: the engine's entries there are
-losers, see docs/BACKTEST.md.) Most frequent NO-TRADE reasons: annualised return below min (1,769), expected return below min (1,557), model not above market (1,109), downside/payoff (848), no PIT model prob (579), missing horizon (403).
+651 deal-dates TRADE / 2,172 NO-TRADE. TRADE dates by deal: KR_ACI 436, NIPPON_X 82, MUSK_TWTR 81, MSFT_ATVI 32, TPR_CPRI 16, INTC_TSEM 4. (KR_ACI, TPR_CPRI and INTC_TSEM were later terminated: the engine's entries there were
+losers (-22%, -4%, -12%), see docs/BACKTEST.md.) Most frequent NO-TRADE reasons: annualised return below min (1,769), expected return below min (1,557), model not above market (1,100), downside/payoff (848), no PIT model prob (591), missing horizon (403).
 
 ## LIVE Marvell-Lumentum readout (as of 2026-11-30 close)
 | Item | Value |

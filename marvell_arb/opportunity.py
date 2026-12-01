@@ -146,13 +146,15 @@ def decide(d: pd.DataFrame, engine=ENGINE, need_model=True) -> pd.DataFrame:
 
 
 def run_engine(panel: pd.DataFrame, p_model: pd.Series, T_days: pd.Series, rf: np.ndarray,
-               model_weight=None, engine=ENGINE, econ=ECON, need_model=True) -> pd.DataFrame:
+               model_weight=None, engine=ENGINE, econ=ECON, need_model=True, model_ready=None) -> pd.DataFrame:
     """Apply the full engine to panel rows. model_weight=0 / need_model=False => market-only economics engine."""
     w = engine["model_weight"] if model_weight is None else model_weight
     d = panel.copy()
     d["rf"] = rf
     d["T_days"] = np.asarray(T_days, dtype=float)
     d["p_model"] = d.deal_id.map(p_model).values
+    if model_ready is not None:  # the model probability only exists from its feature eval date onward (no look-back use)
+        d.loc[pd.to_datetime(d.date) <= d.deal_id.map(model_ready).values, "p_model"] = np.nan
     d = economics(d, econ=econ)  # pass 1 -> market-implied probability
     p_used = np.where(d.p_model.notna(), w * d.p_model + (1 - w) * d.p_implied, d.p_implied)
     d = economics(d.drop(columns=["p_used"]), p_used=p_used, econ=econ)

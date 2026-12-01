@@ -1,0 +1,16 @@
+deal_id,outcome,model_eligible,baseline_a_every_deal,baseline_b_spread>=5%,baseline_c_implied_p>=0.80,engine_primary_w0.25,engine_raw_model_w1.0
+AMD_XLNX_2020,completed,True,0.14874,0.14874,0.01375,,
+AMGN_HZNP_2022,completed,True,0.13498,0.13498,0.02617,,
+AMZN_WFM_2017,completed,False,-0.02377,,,,
+CVX_HES_2023,completed,True,0.06613,0.06613,0.04748,,0.06613
+INTC_TSEM_2022,terminated,True,-0.36778,-0.36778,,-0.12489,-0.28422
+KR_ACI_2022,terminated,True,-0.38708,-0.38708,,-0.21784,-0.18838
+LITE_OCLR_2018,completed,True,0.02146,0.0346,0.02146,,
+MSFT_ATVI_2022,completed,True,0.19681,0.19681,0.03894,0.19681,0.19681
+MSFT_LNKD_2016,completed,False,0.01131,,0.01131,,
+MSFT_NUAN_2021,completed,True,0.01057,,0.01057,,
+MUSK_TWTR_2022,completed,True,0.36361,0.36361,0.05197,0.36361,0.36361
+NIPPON_X_2023,completed,True,0.49284,0.49284,0.03164,0.49284,0.49284
+QCOM_NXPI_2016,terminated,False,-0.09008,-0.09008,,,
+TPR_CPRI_2023,terminated,True,-0.68201,-0.68201,-0.68201,-0.0424,-0.44368
+XOM_PXD_2023,completed,True,0.00342,,0.00342,,
