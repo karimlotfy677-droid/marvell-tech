@@ -21,7 +21,8 @@ class ThrottledSession:
     on-disk response cache keyed by URL (cache stores status + body + retrieved_at)."""
 
     def __init__(self, user_agent: str | None, max_rps: float, cache_dir: Path | None = None,
-                 max_retries: int = 4):
+                 max_retries: int = 4, retry_statuses: tuple = (429, 500, 502, 503, 504),
+                 max_backoff: float = 30.0):
         self.s = requests.Session()
         if user_agent:   # FRED stalls on custom UAs (observed); pass None to keep the requests default
             self.s.headers.update({"User-Agent": user_agent})
@@ -30,6 +31,8 @@ class ThrottledSession:
         self._lock = threading.Lock()
         self.cache_dir = cache_dir
         self.max_retries = max_retries
+        self.retry_statuses = tuple(retry_statuses)   # SEC crawler adds 403 (rate-block signal)
+        self.max_backoff = max_backoff
         if cache_dir:
             cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -44,10 +47,15 @@ class ThrottledSession:
         h = hashlib.sha256(url.encode()).hexdigest()[:32]
         return self.cache_dir / f"{h}.body", self.cache_dir / f"{h}.meta.json"
 
-    def get(self, url: str, use_cache: bool = True, **kw) -> tuple[bytes, dict]:
-        """Return (body, meta). meta has url,status,retrieved_at,sha256,from_cache,retries."""
+    def get(self, url: str, use_cache: bool = True, cache_key: str | None = None,
+            store: bool = True, cache_statuses: tuple = (200,), **kw) -> tuple[bytes, dict]:
+        """Return (body, meta). meta has url,status,retrieved_at,sha256,from_cache,retries.
+        cache_key: override the cache key (default = url); needed when the same URL is fetched
+        with different Range headers. store=False skips writing the cache (huge one-shot files).
+        cache_statuses: statuses worth caching (206 for Range requests)."""
+        ck = cache_key or url
         if use_cache and self.cache_dir:
-            b, m = self._cache_paths(url)
+            b, m = self._cache_paths(ck)
             if b.exists() and m.exists():
                 meta = json.loads(m.read_text()); meta["from_cache"] = True
                 return b.read_bytes(), meta
@@ -56,20 +64,24 @@ class ThrottledSession:
             self._wait()
             try:
                 r = self.s.get(url, timeout=config.HTTP_TIMEOUT, **kw)
-                if r.status_code in (429, 500, 502, 503, 504):
+                if r.status_code in self.retry_statuses:
                     last_err = f"HTTP {r.status_code}"
-                    time.sleep(min(30, 2 ** attempt))
+                    delay = min(self.max_backoff, 2 ** attempt)
+                    ra = r.headers.get("Retry-After", "")
+                    if ra.isdigit():
+                        delay = min(self.max_backoff, max(delay, int(ra)))
+                    time.sleep(delay)
                     continue
                 meta = {"url": url, "status": r.status_code, "retrieved_at": utcnow_iso(),
                         "sha256": hashlib.sha256(r.content).hexdigest(), "from_cache": False,
                         "retries": attempt}
-                if r.status_code == 200 and self.cache_dir:
-                    b, m = self._cache_paths(url)
+                if r.status_code in cache_statuses and self.cache_dir and store:
+                    b, m = self._cache_paths(ck)
                     b.write_bytes(r.content); m.write_text(json.dumps(meta))
                 return r.content, meta
             except requests.RequestException as e:
                 last_err = repr(e)
-                time.sleep(min(30, 2 ** attempt))
+                time.sleep(min(self.max_backoff, 2 ** attempt))
         raise RuntimeError(f"GET failed after retries: {url}: {last_err}")
 
 

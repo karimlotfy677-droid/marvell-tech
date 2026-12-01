@@ -121,6 +121,49 @@ SCHEMAS: dict[str, dict] = {
         "unique": ["accession_number", "cik"],
         "regex": {"cik": r"^\d{10}$", "accession_number": r"^\d{10}-\d{2}-\d{6}$"},
     },
+    "edgar_candidate_deals": {
+        # First 17 columns == deal_universe (feeds the pipeline directly); then provenance.
+        # Unlike deal_universe, only ids/names/date are required: unparseable fields stay BLANK
+        # and the reviewer must fill them before merging (scripts/21).
+        "columns": [
+            ("deal_id", "str"), ("acquirer_name", "str"), ("target_name", "str"),
+            ("acquirer_ticker", "str"), ("target_ticker", "str"),
+            ("announce_date", "date"), ("offer_price_per_share", "float"),
+            ("exchange_ratio", "float"), ("cash_per_share", "float"),
+            ("consideration_type", "str"), ("outcome", "str"), ("resolution_date", "date"),
+            ("target_public", "bool"), ("currency", "str"),
+            ("verification_status", "str"), ("sources", "str"), ("notes", "str"),
+            ("acquirer_cik", "str"), ("target_cik", "str"), ("source_accessions", "str"),
+            ("source_forms", "str"), ("source_urls", "str"), ("first_accepted_at", "datetime"),
+            ("outcome_signal", "str"), ("extraction_confidence", "str"),
+            ("party_method", "str"), ("discovery_paths", "str"), ("review_decision", "str"),
+        ],
+        "required": ["deal_id", "acquirer_name", "target_name", "announce_date",
+                     "verification_status", "sources", "source_accessions", "extraction_confidence"],
+        "unique": ["deal_id"],
+        "enums": {"consideration_type": CONSIDERATION_TYPES, "outcome": DEAL_OUTCOMES,
+                  "verification_status": ["inferred_unverified"],
+                  "extraction_confidence": ["high", "medium", "low"]},
+        "regex": {"acquirer_cik": r"^\d{10}$", "target_cik": r"^\d{10}$"},
+    },
+    "edgar_filing_ledger": {
+        "columns": [
+            ("cik", "str"), ("company_name", "str"), ("form", "str"), ("filing_date", "date"),
+            ("accession_number", "str"), ("items", "str"), ("url", "str"), ("source", "str"),
+            ("fetch_status", "str"), ("retrieved_at", "datetime"),
+        ],
+        "required": ["cik", "form", "filing_date", "accession_number", "url", "source",
+                     "fetch_status", "retrieved_at"],
+        "unique": ["accession_number", "cik"],
+        "regex": {"cik": r"^\d{10}$", "accession_number": r"^\d{10}-\d{2}-\d{6}$"},
+    },
+    "edgar_exclusion_ledger": {
+        "columns": [
+            ("kind", "str"), ("key", "str"), ("reason", "str"), ("detail", "str"),
+            ("recorded_at", "datetime"),
+        ],
+        "required": ["kind", "key", "reason", "recorded_at"],
+    },
 }
 
 

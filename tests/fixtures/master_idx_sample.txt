@@ -1,0 +1,17 @@
+Description:           Master Index of EDGAR Dissemination Feed
+Last Data Received:    March 31, 2024
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+Cloud HTTP:            https://www.sec.gov/Archives/
+
+
+
+
+CIK|Company Name|Form Type|Date Filed|Filename
+--------------------------------------------------------------------------------
+1042074|CymaBay Therapeutics, Inc.|25-NSE|2024-03-22|edgar/data/1042074/0001354457-24-000200.txt
+1042074|CymaBay Therapeutics, Inc.|SC TO-T|2024-02-23|edgar/data/1042074/0001104659-24-026741.txt
+882095|GILEAD SCIENCES, INC.|SC TO-T|2024-02-23|edgar/data/882095/0001104659-24-026741.txt
+1000045|NICHOLAS FINANCIAL INC|8-K|2024-02-13|edgar/data/1000045/0000950170-24-014524.txt
+1000045|NICHOLAS FINANCIAL INC|8-K|2024-02-14|edgar/data/1000045/0000950170-24-015038.txt
+1000045|NICHOLAS FINANCIAL INC|8-K|2024-03-04|edgar/data/1000045/0000950170-24-024439.txt

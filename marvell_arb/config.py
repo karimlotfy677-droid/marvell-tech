@@ -42,6 +42,19 @@ MERGER_FORMS = [
     "SC 14D9", "SC 14D9/A", "SC TO-T", "SC TO-T/A", "SC TO-I", "SC TO-C", "425", "SC 13E3",
 ]
 
+# ---- EDGAR crawler (marvell_arb/sources/edgar_crawler.py) ------------------
+EDGAR_CRAWL_DIR = DATA / "edgar_crawl"          # gitignored crawl work dir (index/parsed/state)
+CRAWL_DEFAULT_RPS = 4.0                         # conservative; hard-capped below
+CRAWL_MAX_RPS_CAP = 8.0                         # never exceed (SEC ceiling is 10 req/s)
+CANDIDATES_CSV = DATA / "processed" / "edgar_candidate_deals.csv"
+CRAWL_FORMS = [                                  # announcement / terms
+    "8-K", "DEFM14A", "PREM14A", "DEFA14A", "SC TO-T", "SC TO-I", "SC 14D9", "S-4", "425",
+    # resolution signals
+    "25", "25-NSE", "15-12B", "15-12G",
+]
+EFTS_QUERIES = ['"agreement and plan of merger"', '"merger agreement" "per share"',
+                '"tender offer" "merger agreement"']
+
 # ---- Market data -----------------------------------------------------------
 BENCHMARKS = {
     # id: (yahoo symbol, description, kind)

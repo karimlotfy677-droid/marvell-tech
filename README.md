@@ -35,6 +35,17 @@ pytest -q
 ```
 Scripts 01-07 re-download data (network; `ALPHAVANTAGE_API_KEY` / `FRED_API_KEY` in a gitignored `.env`); processed outputs are committed so 08-12 run offline.
 
+## Expanding the universe (SEC EDGAR crawler)
+The curated `data/deal_universe.csv` is a small seed set. `scripts/20_edgar_crawl.py` discovers candidate M&A deals across EDGAR (quarterly `master.idx` crawl + full-text search, 2001+), extracts parties/terms conservatively, infers outcome *signals* (Form 25/15-12B, 8-K Item 1.02) and writes `data/processed/edgar_candidate_deals.csv` in the `deal_universe` schema plus provenance, with a filing ledger and an exclusion/failure ledger. It is resumable, cache-backed and SEC fair-access compliant (declared User-Agent required, <= 4 req/s default, backoff on 403/429).
+
+```
+export SEC_USER_AGENT="MyFirm/Research jane.doe@myfirm.com"   # REQUIRED: your real contact
+python scripts/20_edgar_crawl.py --start 2001-01-01 --end $(date +%F)   # re-run the same command to resume
+python scripts/21_merge_candidates_into_universe.py --summary           # triage, then review + accept rows
+python scripts/21_merge_candidates_into_universe.py --attest-verified   # writes a STAGING file only
+```
+All crawler labels are `inferred_unverified`; nothing is merged into `deal_universe.csv` automatically. See `docs/EDGAR_CRAWLER.md` for architecture, outputs, the verify-then-merge workflow and limitations.
+
 ## Data sources
 SEC EDGAR (deal terms), Yahoo Finance via yfinance (acquirer, MRVL, LITE, benchmarks), Alpha Vantage free tier (delisted targets), FRED (macro, latest-revised with lag, not ALFRED vintages).
 
