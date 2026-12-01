@@ -78,6 +78,7 @@ SCHEMAS: dict[str, dict] = {
             ("implied_consideration", "float"), ("gross_spread", "float"), ("spread_pct", "float"),
             ("expected_close_date", "date"), ("expected_close_basis", "str"),
             ("days_to_expected_close", "int"), ("annualized_spread", "float"),
+            ("annualized_spread_compound", "float"),
             ("hedge_ratio", "float"), ("trading_days_since_announcement", "int"),
             ("target_provider", "str"), ("acquirer_provider", "str"), ("deal_status_asof", "str"),
         ],

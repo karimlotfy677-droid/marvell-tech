@@ -101,3 +101,15 @@ FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 FRED_API_KEY = os.environ.get("FRED_API_KEY")  # optional; enables true ALFRED vintages
 
 HTTP_TIMEOUT = 60
+
+# ---- Spread panel ----------------------------------------------------------
+PROCESSED_DIR = DATA / "processed"
+SPREAD_DAILY_CSV = PROCESSED_DIR / "deal_spread_daily.csv"
+POST_EVENT_CSV = PROCESSED_DIR / "deal_post_event_prices.csv"
+SPREAD_EXCLUSIONS_CSV = PROCESSED_DIR / "deal_spread_exclusions.csv"
+POST_EVENT_DAYS = 20     # trading days of post-resolution path stored separately (trade outcomes only)
+# Expected-close horizon for ACTIVE deals. Contractual outside date is the only filed date; it is an UPPER
+# bound on time-to-close, so annualized spreads built from it are conservative (understated), not overstated.
+EXPECTED_CLOSE = {
+    "MRVL_LITE_2026": ("2027-11-01", "contractual_outside_date_8K_upper_bound"),
+}

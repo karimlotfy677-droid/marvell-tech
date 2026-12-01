@@ -40,3 +40,18 @@ the price-based panel only as a descriptive/case-study sample until a delisted-c
 Add a keyed provider with delisted history (e.g. Tiingo, Polygon, Alpha Vantage, Nasdaq Data Link, or
 CRSP via WRDS) behind an environment-variable API key; the provider hook in `03_fetch_market.py` is
 a small function. Until then the affected deals stay flagged `provider_blocked`.
+
+## Phase 3: daily spread panel (`scripts/07_build_spread_panel.py`)
+Output `data/processed/deal_spread_daily.csv`; deal-level inclusion/exclusion ledger
+`data/processed/deal_spread_exclusions.csv`; separately stored post-resolution paths (20 sessions)
+`data/processed/deal_post_event_prices.csv`.
+* 5 of 37 deals have a panel (1,691 rows): MRVL_LITE_2026 (active), QCOM_NXPI_2016, INTC_TSEM_2022,
+  KR_ACI_2022, TPR_CPRI_2023 (all terminated). Zero completed deals: survivorship bias as above.
+* Window: first session strictly after announce date through the session before resolution date.
+* `days_to_expected_close` for resolved deals uses the realized resolution date (EX-POST; fine for
+  retrospective labelling, must not be used as a live feature). For MRVL_LITE it uses the filed outside
+  date 2027-11-01 (upper bound on horizon, so annualized spread is conservative).
+* Late-window spreads of terminated deals (e.g. CPRI after the FTC injunction) are large because the
+  market priced a break; they are real prices but not representative "opportunities".
+* Deals with null contract components in `deal_universe.csv` (AVGO_QCOM, MRVL_IPHI, AVGO_VMW) are
+  excluded and ledgered, not guessed.

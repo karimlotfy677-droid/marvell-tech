@@ -1,0 +1,38 @@
+deal_id,outcome,consideration_type,n_rows,n_window_days,n_dropped_missing_leg,reason
+T_TMUS_2011,terminated,cash,0,,,target_not_public
+CMCSA_TWC_2014,terminated,stock,0,,,target_price_unavailable:provider_blocked
+HAL_BHI_2014,terminated,mixed,0,,,target_price_unavailable:provider_blocked
+SPLS_ODP_2015,terminated,mixed,0,,,target_price_unavailable:provider_blocked
+PFE_AGN_2015,terminated,stock,0,,,target_price_unavailable:provider_blocked
+MSFT_LNKD_2016,completed,cash,0,,,target_price_unavailable:provider_blocked
+ORCL_N_2016,completed,cash,0,,,target_price_unavailable:provider_blocked
+QCOM_NXPI_2016,terminated,cash,437,437.0,0.0,included
+AMZN_WFM_2017,completed,cash,0,,,target_price_unavailable:provider_blocked
+AVGO_QCOM_2017,withdrawn,mixed,0,,,contract_terms_incomplete (cash/ratio component null in universe; not guessed)
+LITE_OCLR_2018,completed,mixed,0,,,target_price_unavailable:provider_blocked
+AVGO_CA_2018,completed,cash,0,,,target_price_unavailable:provider_blocked
+V_PLAID_2020,terminated,cash,0,,,target_not_public
+AON_WLTW_2020,terminated,stock,0,,,target_price_unavailable:provider_blocked
+NVDA_ARM_2020,terminated,mixed,0,,,target_not_public
+AMD_XLNX_2020,completed,stock,0,,,target_price_unavailable:provider_blocked
+MRVL_IPHI_2020,completed,mixed,0,,,contract_terms_incomplete (cash/ratio component null in universe; not guessed)
+CRM_WORK_2020,completed,mixed,0,,,target_price_unavailable:provider_blocked
+LMT_AJRD_2020,terminated,cash,0,,,target_price_unavailable:provider_blocked
+MSFT_NUAN_2021,completed,cash,0,,,target_price_unavailable:provider_blocked
+MSFT_ATVI_2022,completed,cash,0,,,target_price_unavailable:provider_blocked
+INTC_TSEM_2022,terminated,cash,375,375.0,0.0,included
+MUSK_TWTR_2022,completed,cash,0,,,target_price_unavailable:provider_blocked
+AVGO_VMW_2022,completed,mixed,0,,,contract_terms_incomplete (cash/ratio component null in universe; not guessed)
+JBLU_SAVE_2022,terminated,cash,0,,,target_price_unavailable:provider_blocked
+ADBE_FIGMA_2022,terminated,mixed,0,,,target_not_public
+KR_ACI_2022,terminated,cash,540,540.0,0.0,included
+AMGN_HZNP_2022,completed,cash,0,,,target_price_unavailable:provider_blocked
+PFE_SGEN_2023,completed,cash,0,,,target_price_unavailable:provider_blocked
+TPR_CPRI_2023,terminated,cash,320,320.0,0.0,included
+CSCO_SPLK_2023,completed,cash,0,,,target_price_unavailable:provider_blocked
+XOM_PXD_2023,completed,stock,0,,,target_price_unavailable:provider_blocked
+CVX_HES_2023,completed,stock,0,,,target_price_unavailable:provider_blocked
+NIPPON_X_2023,completed,cash,0,,,target_price_unavailable:provider_blocked
+SNPS_ANSS_2024,completed,mixed,0,,,target_price_unavailable:suspect_ticker_reuse
+COF_DFS_2024,completed,stock,0,,,target_price_unavailable:provider_blocked
+MRVL_LITE_2026,active,stock,19,19.0,0.0,included
