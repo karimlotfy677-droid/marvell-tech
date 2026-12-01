@@ -1,0 +1,16 @@
+feature_set,model,n_features,n,auc,brier,logloss
+all,logit,35,36,0.8625,0.1464,0.4378
+all,lgbm,35,36,0.3406,0.3098,0.8239
+drop_structure,logit,27,36,0.6625,0.2442,0.7455
+drop_structure,lgbm,27,36,0.4156,0.2916,0.7845
+drop_market,logit,15,36,0.7844,0.1838,0.549
+drop_market,lgbm,15,36,0.5219,0.2531,0.7019
+drop_macro,logit,28,36,0.7969,0.1804,0.5213
+drop_macro,lgbm,28,36,0.375,0.2968,0.7994
+only_structure,logit,8,36,0.7562,0.2007,0.5986
+only_structure,lgbm,8,36,0.6938,0.2344,0.6591
+only_market,logit,20,36,0.5906,0.2637,0.8148
+only_market,lgbm,20,36,0.3813,0.3002,0.8049
+only_macro,logit,7,36,0.4094,0.2808,0.7687
+only_macro,lgbm,7,36,0.4625,0.2672,0.7324
+prior_only,base_rate,0,36,0.0,0.2612,0.716

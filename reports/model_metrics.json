@@ -1,0 +1,432 @@
+{
+  "n_labeled": 36,
+  "n_completed": 20,
+  "n_not_completed": 16,
+  "n_live": 1,
+  "features_used": [
+    "has_cash_component",
+    "has_stock_component",
+    "target_public",
+    "same_sector",
+    "acquirer_is_tech",
+    "cross_border",
+    "acquirer_foreign",
+    "target_foreign",
+    "acq_vol_5d",
+    "acq_vol_10d",
+    "acq_vol_20d",
+    "acq_vol_60d",
+    "acq_vol_120d",
+    "acq_px_vs_ma20",
+    "acq_px_vs_ma50",
+    "acq_px_vs_ma100",
+    "acq_px_vs_ma200",
+    "acq_rsi14",
+    "acq_ret_20d",
+    "acq_ret_60d",
+    "acq_ret_252d",
+    "acq_ret_since_announce",
+    "acq_dd_252d",
+    "acq_beta_120d",
+    "acq_log_adv_usd_60d",
+    "mkt_spy_ret_60d",
+    "mkt_spy_px_vs_ma200",
+    "mkt_spy_vol_20d",
+    "macro_DFF",
+    "macro_DGS3MO",
+    "macro_DGS2",
+    "macro_DGS10",
+    "macro_T10Y2Y",
+    "macro_VIXCLS",
+    "macro_VIX_chg_20d"
+  ],
+  "features_dropped": {
+    "cons_cash": "redundant_onehot",
+    "cons_stock": "redundant_onehot",
+    "cons_mixed": "redundant_onehot",
+    "exchange_ratio": "missing_65%",
+    "unsolicited_proposal": "binary_too_rare",
+    "acquirer_is_individual": "binary_too_rare",
+    "macro_BAMLH0A0HYM2": "missing_89%",
+    "macro_BAMLC0A0CM": "missing_89%"
+  },
+  "base_rate_completed": 0.5555555555555556,
+  "loo": {
+    "logit": {
+      "n": 36,
+      "auc": 0.8625,
+      "brier": 0.14637417574088957,
+      "logloss": 0.4378297415253555,
+      "auc_ci95": [
+        0.7218439980158731,
+        0.9628842326404246
+      ],
+      "brier_ci95": [
+        0.09641764608249083,
+        0.20134404181409046
+      ]
+    },
+    "lgbm": {
+      "n": 36,
+      "auc": 0.340625,
+      "brier": 0.30977244103609874,
+      "logloss": 0.8239136238418363,
+      "auc_ci95": [
+        0.17184233904682275,
+        0.5518421795595708
+      ],
+      "brier_ci95": [
+        0.2590498370202024,
+        0.35972443344131566
+      ]
+    },
+    "prior": {
+      "n": 36,
+      "auc": null,
+      "brier": 0.26122448979591845,
+      "logloss": 0.7159707614626311,
+      "auc_note": "AUC of a leave-one-out base rate is degenerate (0.0 by construction: removing a positive lowers the prior); not a model score"
+    }
+  },
+  "leave_one_acquirer_out": {
+    "logit": {
+      "n": 36,
+      "auc": 0.8625,
+      "brier": 0.14575097651098234,
+      "logloss": 0.43677043559105405,
+      "auc_ci95": [
+        0.7213476538940935,
+        0.9610606060606061
+      ],
+      "brier_ci95": [
+        0.09732506614807071,
+        0.20035860534190014
+      ]
+    },
+    "lgbm": {
+      "n": 36,
+      "auc": 0.30625,
+      "brier": 0.31455295355438245,
+      "logloss": 0.8334458640305752,
+      "auc_ci95": [
+        0.13962797619047618,
+        0.5185243055555555
+      ],
+      "brier_ci95": [
+        0.2646367214411499,
+        0.362207883224733
+      ]
+    },
+    "prior": {
+      "n": 36,
+      "auc": null,
+      "brier": 0.2616678120500078,
+      "logloss": 0.7168261301844956
+    }
+  },
+  "walk_forward": {
+    "n_evaluated": 27,
+    "note": "expanding window ordered by announce_date; training set purged to deals whose resolution_date <= test eval_date; min 8 train deals, >=2 per class",
+    "models": {
+      "logit": {
+        "n": 27,
+        "auc": 0.6411764705882353,
+        "brier": 0.25581890231121807,
+        "logloss": 0.7312767575871121
+      },
+      "lgbm": {
+        "n": 27,
+        "auc": 0.43529411764705883,
+        "brier": 0.3128436042980559,
+        "logloss": 0.8306087394463378
+      },
+      "prior": {
+        "n": 27,
+        "auc": null,
+        "brier": 0.26289576208688,
+        "logloss": 0.720165656514517
+      }
+    },
+    "loo_on_same_deals": {
+      "logit": {
+        "n": 27,
+        "auc": 0.7941176470588235,
+        "brier": 0.1699683203423835,
+        "logloss": 0.49090744670783865
+      },
+      "lgbm": {
+        "n": 27,
+        "auc": 0.34705882352941175,
+        "brier": 0.2975286323832481,
+        "logloss": 0.7992042069778426
+      }
+    },
+    "class_counts_evaluated": {
+      "completed": 17,
+      "not_completed": 10
+    }
+  },
+  "calibration": {
+    "logit": {
+      "raw": {
+        "n": 36,
+        "auc": 0.8625,
+        "brier": 0.14637417574088957,
+        "logloss": 0.4378297415253555
+      },
+      "platt_loo": {
+        "n": 36,
+        "auc": 0.828125,
+        "brier": 0.16609797671802157,
+        "logloss": 0.4834661223461328
+      },
+      "isotonic_loo": {
+        "n": 36,
+        "auc": 0.7546875,
+        "brier": 0.1739899716852717,
+        "logloss": 0.5227479676376521
+      },
+      "reliability_4bins": [
+        {
+          "bin": 0,
+          "n": 9,
+          "mean_pred": 0.1546,
+          "frac_completed": 0.0
+        },
+        {
+          "bin": 1,
+          "n": 9,
+          "mean_pred": 0.4731,
+          "frac_completed": 0.6667
+        },
+        {
+          "bin": 2,
+          "n": 9,
+          "mean_pred": 0.6706,
+          "frac_completed": 0.6667
+        },
+        {
+          "bin": 3,
+          "n": 9,
+          "mean_pred": 0.9121,
+          "frac_completed": 0.8889
+        }
+      ]
+    },
+    "lgbm": {
+      "raw": {
+        "n": 36,
+        "auc": 0.340625,
+        "brier": 0.30977244103609874,
+        "logloss": 0.8239136238418363
+      },
+      "platt_loo": {
+        "n": 36,
+        "auc": 0.590625,
+        "brier": 0.251317498652923,
+        "logloss": 0.7044760002258958
+      },
+      "isotonic_loo": {
+        "n": 36,
+        "auc": 0.0,
+        "brier": 0.2657394932856171,
+        "logloss": 0.7250923171216654
+      },
+      "reliability_4bins": [
+        {
+          "bin": 0,
+          "n": 9,
+          "mean_pred": 0.3774,
+          "frac_completed": 0.6667
+        },
+        {
+          "bin": 1,
+          "n": 9,
+          "mean_pred": 0.5221,
+          "frac_completed": 0.7778
+        },
+        {
+          "bin": 2,
+          "n": 9,
+          "mean_pred": 0.6267,
+          "frac_completed": 0.4444
+        },
+        {
+          "bin": 3,
+          "n": 9,
+          "mean_pred": 0.7369,
+          "frac_completed": 0.3333
+        }
+      ]
+    }
+  },
+  "feature_groups": {
+    "structure": [
+      "has_cash_component",
+      "has_stock_component",
+      "target_public",
+      "same_sector",
+      "acquirer_is_tech",
+      "cross_border",
+      "acquirer_foreign",
+      "target_foreign"
+    ],
+    "market": [
+      "acq_vol_5d",
+      "acq_vol_10d",
+      "acq_vol_20d",
+      "acq_vol_60d",
+      "acq_vol_120d",
+      "acq_px_vs_ma20",
+      "acq_px_vs_ma50",
+      "acq_px_vs_ma100",
+      "acq_px_vs_ma200",
+      "acq_rsi14",
+      "acq_ret_20d",
+      "acq_ret_60d",
+      "acq_ret_252d",
+      "acq_ret_since_announce",
+      "acq_dd_252d",
+      "acq_beta_120d",
+      "acq_log_adv_usd_60d",
+      "mkt_spy_ret_60d",
+      "mkt_spy_px_vs_ma200",
+      "mkt_spy_vol_20d"
+    ],
+    "macro": [
+      "macro_DFF",
+      "macro_DGS3MO",
+      "macro_DGS2",
+      "macro_DGS10",
+      "macro_T10Y2Y",
+      "macro_VIXCLS",
+      "macro_VIX_chg_20d"
+    ]
+  },
+  "top_shap": [
+    {
+      "feature": "acq_ret_252d",
+      "mean_abs_shap": 0.1707,
+      "logit_std_coef": 0.0598
+    },
+    {
+      "feature": "acq_rsi14",
+      "mean_abs_shap": 0.1641,
+      "logit_std_coef": -0.4577
+    },
+    {
+      "feature": "acq_vol_5d",
+      "mean_abs_shap": 0.1133,
+      "logit_std_coef": -0.2556
+    },
+    {
+      "feature": "acq_log_adv_usd_60d",
+      "mean_abs_shap": 0.0992,
+      "logit_std_coef": 0.3826
+    },
+    {
+      "feature": "macro_DFF",
+      "mean_abs_shap": 0.0928,
+      "logit_std_coef": 0.2668
+    },
+    {
+      "feature": "macro_DGS2",
+      "mean_abs_shap": 0.0835,
+      "logit_std_coef": 0.223
+    },
+    {
+      "feature": "macro_T10Y2Y",
+      "mean_abs_shap": 0.0774,
+      "logit_std_coef": -0.2953
+    },
+    {
+      "feature": "acq_px_vs_ma100",
+      "mean_abs_shap": 0.0767,
+      "logit_std_coef": 0.1406
+    }
+  ],
+  "top_logit_abs_coef": [
+    {
+      "feature": "target_public",
+      "logit_std_coef": 0.6364
+    },
+    {
+      "feature": "acquirer_is_tech",
+      "logit_std_coef": 0.558
+    },
+    {
+      "feature": "acq_rsi14",
+      "logit_std_coef": -0.4577
+    },
+    {
+      "feature": "target_foreign",
+      "logit_std_coef": -0.4515
+    },
+    {
+      "feature": "acq_log_adv_usd_60d",
+      "logit_std_coef": 0.3826
+    },
+    {
+      "feature": "cross_border",
+      "logit_std_coef": -0.3417
+    },
+    {
+      "feature": "acq_dd_252d",
+      "logit_std_coef": 0.3248
+    },
+    {
+      "feature": "same_sector",
+      "logit_std_coef": -0.3231
+    }
+  ],
+  "time_to_event": {
+    "model": "Weibull AFT (lifelines, L2 penalizer 0.5), standardized covariates, in-fold imputation",
+    "covariates": [
+      "has_stock_component",
+      "same_sector",
+      "cross_border",
+      "target_public",
+      "acq_vol_60d",
+      "macro_VIXCLS"
+    ],
+    "n_resolved_loo": 36,
+    "n_censored_in_training": 1,
+    "loo_mae_days_weibull_median": 184.66666666666666,
+    "loo_mae_days_KM_median_baseline": 169.0,
+    "loo_concordance": 0.40540540540540543,
+    "loo_80pct_band_empirical_coverage": 0.8055555555555556,
+    "observed_duration_days": {
+      "median": 427.5,
+      "min": 73,
+      "max": 788
+    },
+    "note": "event = any resolution (completion OR termination); the model is not conditioned on outcome",
+    "tte_full_fit_coefs": {
+      "acq_vol_60d": 0.0745,
+      "cross_border": -0.0007,
+      "has_stock_component": -0.0121,
+      "macro_VIXCLS": 0.0833,
+      "same_sector": 0.0356,
+      "target_public": 0.0097,
+      "Intercept": 6.0187
+    }
+  },
+  "live": {
+    "deal_id": "MRVL_LITE_2026",
+    "km_baseline_remaining_median_days": 391.0,
+    "km_baseline_total_median_days": 420.0,
+    "announce_date": "2026-11-02",
+    "outcome": "active",
+    "outcome_label": NaN,
+    "p_complete_logit_live": 0.5779,
+    "p_complete_lgbm_live": 0.5632,
+    "p_complete_mean_live": 0.5706,
+    "tte_expected_days_live_total": 461.9987,
+    "tte_median_days_live_total": 425.0,
+    "tte_expected_days_live_conditional_remaining": 435.5467,
+    "tte_remaining_median_days": 397.0,
+    "tte_remaining_p10_days": 124.0,
+    "tte_remaining_p90_days": 802.0,
+    "days_elapsed_at_data_cutoff": 29
+  }
+}
